@@ -34,3 +34,4 @@
 - Trailoft1951 edit — https://archive.org/download/Trailoft1951/Trailoft1951_edit.mp4
 - viewfromspacereel1 — https://archive.org/download/viewfromspace/viewfromspacereel1.mp4
 - viewfromspacereel2 — https://archive.org/download/viewfromspace/viewfromspacereel2.mp4
+- V-2 Rocket Launching (November–December 1946) — https://dn710601.ca.archive.org/0/items/342-USAF-11136/342-USAF-11136%20V-2%20ROCKET%20LAUNCHING%2011-1946%20-%2012-1946.mp4
