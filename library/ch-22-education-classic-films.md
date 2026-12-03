@@ -109,3 +109,4 @@
 - 63 Windy and the Windmills — https://archive.org/download/schoolhouse-rock-30th/63%20Windy%20and%20the%20Windmills.mp4
 - 64 Don't Be a Carbon Sasquatch — https://archive.org/download/schoolhouse-rock-30th/64%20Don%27t%20Be%20a%20Carbon%20Sasquatch.mp4
 - 65 The Three Rs — https://archive.org/download/schoolhouse-rock-30th/65%20The%20Three%20Rs.mp4
+- FC-150 — https://dn710603.ca.archive.org/0/items/FC-150/FC-150.mp4
