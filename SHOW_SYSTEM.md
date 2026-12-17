@@ -1,11 +1,9 @@
-# SHOW SYSTEM
+# Cline Classic TV • Christmas 2026
 
-Cline Classic TV uses a simple 27-channel broadcast layer.
+The twelve channel files under `library/christmas/` supply the current video lineup. Edit the appropriate Markdown file with one program per line, using the existing title, em dash and direct URL format. Keep the catalog out of the player code.
 
-The player reads the 27 Markdown channel files listed in index.html. Each line contains one program title and one direct Archive.org media URL.
+The player requests the twelve files together and resolves exact URL duplicates in dial order. A missing or empty channel is skipped. Seasonal favorites and resume positions use their own storage key.
 
-The 27 reviewed channel files are the player catalog. The player code is playback logic, not a second program database. Older seven-channel files and backup/review lists remain preserved as reference material and are not mounted.
+The full prior site is on branch `backup/pre-christmas-2026-c621071`. The 27 general channel files, radio listings and older review ledgers remain intact and inactive. The aviation reader remains a separate preview. To return to the previous programming, restore index.html and SHOW_SYSTEM.md from the backup in a new commit.
 
-Review rules: exact URL deduplication; specific program-family placement; no Captain Nice; no explicit or out-of-scope material; no personal or test uploads; no obvious promotional or trailer material unless it belongs to a deliberate channel such as car advertising.
-
-To add a program, add it to the appropriate channel Markdown file. Do not copy the catalog into index.html and do not create another parallel master list.
+Retain the existing review rules. Use identifiable programs, accurate labels and relevant channel placement. Exclude explicit or out-of-scope material, Captain Nice, personal and test uploads, and unrelated trailers and promotions.
