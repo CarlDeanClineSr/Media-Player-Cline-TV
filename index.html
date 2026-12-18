@@ -206,12 +206,16 @@ async function loadProgramLibraries() {
     }
 
     categories = loaded;
+    // Keep old share links and saved positions when a station switches copies.
+    const legacyIds = {
+        '1:1j38m9h-zf0zfh': '1wu3r3s-16ezayu', // A Charlie Brown Christmas
+        '7:1uflcca-1m0ya18': 'd311gg-15g3128'  // The Nightmare Before Christmas
+    };
     programIds = categories.map(c => {
         const occurrences = new Map();
         return c.content.map(item => {
-            // Keep bookmarks and playback positions for the previous CH7 movie URL.
             const hash = itemId(item.u);
-            const base = item.id || (c.name==='7' && hash==='1uflcca-1m0ya18' ? 'd311gg-15g3128' : hash);
+            const base = item.id || legacyIds[c.name + ':' + hash] || hash;
             const n = (occurrences.get(base) || 0) + 1;
             occurrences.set(base, n);
             return base + "-" + n;
