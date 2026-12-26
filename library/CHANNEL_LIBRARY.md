@@ -1,7 +1,5 @@
-# CHANNEL LIBRARY — 27 CHANNELS
+# Channel library
 
-The player mounts the reviewed 27-channel files in this directory. Those files are the broadcast source of truth.
+Edit the twelve numbered Markdown files in [channels](channels/). The Program guide reads those files in dial order, from CH 1 to CH 12. See [SHOW_SYSTEM.md](../SHOW_SYSTEM.md) for the entry format and sorting rules.
 
-Older seven-channel libraries, backup ledgers, and review piles remain preserved as recovery references. They are not player sources.
-
-The 27-channel arrangement keeps specific families together: Star Trek, movies, science fiction, horror, Dragnet/Hitchcock, Outer Limits and car ads, science, Schoolhouse Rock and war documentaries, specialized old-time radio, classic TV, cartoons, family programming, space, documentaries/Wild Kingdom/NOVA, jazz/music, sports, and In Search Of.
+The older files at this level, the Christmas directory, backup ledgers and review lists are retained for reference. The player does not load them.

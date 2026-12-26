@@ -1,13 +1,17 @@
-# Cline Classic TV • Christmas 2026 • Edition 199
+# Cline Classic TV
 
-The twelve channel files under `library/christmas/` supply the current video lineup. Edit the appropriate Markdown file with one program per line, using the existing title, em dash and direct URL format. Keep the catalog out of the player code.
+The original cabinet and Program guide use twelve numbered channels. The only active program files are `library/channels/ch-01.md` through `library/channels/ch-12.md`. They cover one alphabetical list in dial order. The player chooses the video or radio controls from the file extension.
 
-Edition 199 starts on channel 3 for a new viewer. Saved channels and program links take priority. The Guide includes Cartoons, Fantasy and Scrooge shortcuts plus a switch for the lights around the cabinet. The decorations are drawn locally. No magazine data is loaded.
+## Updating the lineup
 
-The player requests the twelve files together and resolves exact URL duplicates in dial order. A missing or empty channel is skipped. Seasonal favorites and resume positions use their own storage key.
+Use the file containing the titles nearest the new program. Follow the existing format of one bullet per program with the title, a spaced em dash and the direct media URL. Include the series name and episode number when available. The player sorts each file by title, ignoring case and punctuation and comparing numbers numerically. Keep the boundaries between files in alphabetical order. There is no fixed program limit per channel.
 
-The 37-program Christmas edition is preserved on branch `backup/christmas-37-3787e73`. Restore index.html, SHOW_SYSTEM.md and library/christmas from it in a new commit to return to that edition.
+Check for an existing URL before adding a title. Spaces and their percent-encoded equivalents can refer to the same file. Preserve distinct prints and the original episode numbering. Follow the exclusions in [the review notes](library/CONTENT_REVIEW_HOLD.md).
 
-The full prior site is on branch `backup/pre-christmas-2026-c621071`. The 27 general channel files, radio listings and older review ledgers remain intact and inactive. The aviation reader remains a separate preview. To return to the previous programming, restore index.html and SHOW_SYSTEM.md from the backup in a new commit.
+The Guide searches all channels by default. Shared links and saved positions follow the program ID across channel changes. Each channel remembers one selection. When importing older selections, the last played program takes priority if several land on one channel.
 
-Retain the existing review rules. Use identifiable programs, accurate labels and relevant channel placement. Exclude explicit or out-of-scope material, Captain Nice, personal and test uploads, and unrelated trailers and promotions.
+## December 2026 restore
+
+The initial twelve files combine the reviewed December 3 lineup, all 63 selections from the December 18 Christmas player and the 39 supplied SDYAW episodes. They contain 5,320 entries after merging repeated links, including 13 pairs with equivalent URL spellings. The seasonal files take priority where the same file has two titles. The supplied episode list skips S03E04 and S03E14.
+
+The earlier sources are preserved but inactive. The full seasonal player is on branch `backup/christmas-199-470c292`. The earlier general player is on `backup/pre-christmas-2026-c621071`. The domain binding is unchanged.
