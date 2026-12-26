@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0,user-scalable=yes">
-<title>Cline Classic TV • Christmas 199</title>
+<title>CLINE CLASSIC TV | SHOW SYSTEM</title>
 <style>
 :root{--green:#00ff66}*{box-sizing:border-box}body{background:#0a0a0a;margin:0;overflow:hidden;height:100vh;width:100vw;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Courier New",Courier,monospace}
 #cabinet{width:min(96vw,1200px);height:min(92vh,900px);max-width:100%;max-height:100%;background:#0f0f0f;border:clamp(18px,4vw,28px) solid #0a0a0a;border-radius:28px;box-shadow:0 60px 100px #000,inset 0 0 140px #000;display:flex;flex-direction:column;padding:clamp(20px,5vw,50px) clamp(30px,6vw,80px);position:relative;overflow:hidden;align-items:center}
@@ -30,7 +30,7 @@ video{width:100%;height:100%;object-fit:contain;background:#000;transition:opaci
 .version{position:absolute;top:clamp(15px,4vw,25px);right:clamp(15px,4vw,25px);color:#ff6600;font-size:clamp(9px,2.5vw,10px);font-weight:bold}
 @media(min-width:769px){body{flex-direction:row}#cabinet{flex-direction:row;padding:50px 80px;justify-content:center;align-items:center}.glass-tube{width:auto;height:100%;aspect-ratio:4/3;max-height:100%;margin-bottom:0}.right-panel{width:24%;height:100%;margin-left:20px}}
 
-/* MASTER REBUILD: channel positions map directly to CH 1–CH 12 source arrays. */
+/* Channel positions follow the numbered dial. */
 body{height:auto;min-height:100dvh;overflow:auto;display:block;padding:12px;color:#eee}
 button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}
 button{color:#eee;background:#161616;border:1px solid #666;border-radius:6px;padding:10px 12px;cursor:pointer;font-size:14px;min-height:44px}
@@ -87,22 +87,10 @@ dialog{background:#101610;color:#eee;border:1px solid #47845b;border-radius:12px
  #cabinet:fullscreen .glass-tube{max-width:none;width:min(100%,calc((100dvh - 36px)*4/3))}
 }
 @media(prefers-reduced-motion:reduce){#static-overlay{animation:none}*{transition:none!important}}
-#cabinet{position:relative}
-#frame-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:90;border-radius:14px}
-.guide-shortcuts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.guide-shortcuts button{background:#142e24;border-color:#3b6950;color:#e3f9e8;padding:6px 11px}
-.guide-shortcuts button:hover,.guide-shortcuts button[aria-pressed=true]{border-color:#f2c36b;color:#ffe4a1}
-#lights{margin-left:auto;border-radius:22px}
-#lights::before{content:'●';color:#999;margin-right:6px}
-#lights[aria-pressed=true]::before{color:#ffbd53;text-shadow:0 0 6px #ed8534}
-#guide-heading{color:#ffe7ad;font:normal 25px Georgia,serif}
-#guide-results button{white-space:normal;overflow-wrap:anywhere}
-@media(max-width:540px){.guide-shortcuts button{font-size:12px;padding:6px 8px}#guide-results{max-height:40dvh}.guide-filters{margin:10px 0}}
 </style>
 </head>
 <body>
 <main id="cabinet">
-  <canvas id="frame-art" aria-hidden="true" hidden></canvas>
   <div class="glass-tube">
     <div id="audio-stage"><canvas id="audio-scope" aria-hidden="true"></canvas><div id="radio-mode-label">AUDIO SCOPE</div></div><div id="internal-show" aria-live="polite"><div id="internal-show-title"></div><div id="internal-show-scroll"></div></div>
     <div id="static-overlay"></div><div id="crt-overlay"></div><div id="osd">STANDBY</div>
@@ -127,15 +115,8 @@ dialog{background:#101610;color:#eee;border:1px solid #47845b;border-radius:12px
     <strong id="now-title" hidden></strong><div id="playback-status" class="sr-only" role="status" aria-live="polite"></div>
   </div>
   <dialog id="guide" aria-labelledby="guide-heading">
-    <div class="dialog-top"><h2 id="guide-heading">Christmas guide</h2><button onclick="document.getElementById('guide').close()">Close</button></div>
-    <div class="guide-filters"><label>Search programs<input id="guide-search" type="search" placeholder="Title or channel" oninput="renderGuide()"></label><label>Channel<select id="guide-channel" onchange="renderGuide()"><option value="all">All channels</option><option value="favorites">Favorite channels</option></select></label></div>
-    <div class="guide-shortcuts">
-      <button data-station="all">All channels</button>
-      <button data-station="3">Cartoons</button>
-      <button data-station="7">Fantasy</button>
-      <button data-station="9">Scrooge</button>
-      <button id="lights" aria-pressed="true" aria-label="Christmas lights">Lights on</button>
-    </div>
+    <div class="dialog-top"><h2 id="guide-heading">Program guide</h2><button onclick="document.getElementById('guide').close()">Close</button></div>
+    <div class="guide-filters"><label>Search programs<input id="guide-search" type="search" placeholder="Program title" oninput="renderGuide()"></label><label>Channel<select id="guide-channel" onchange="renderGuide()"><option value="all">All channels</option><option value="favorites">Favorite channels</option></select></label></div>
     <p id="guide-count" role="status"></p><div id="guide-results"></div><button id="guide-more" onclick="showMoreGuide()" hidden>Show more programs</button>
   </dialog>
   <dialog id="share-dialog" aria-labelledby="share-heading"><div class="dialog-top"><h2 id="share-heading">Share this program</h2><button onclick="document.getElementById('share-dialog').close()">Close</button></div><label for="share-url">Link to this program and playback time</label><input id="share-url" readonly onclick="this.select()"><button onclick="copyShareLink()">Copy link</button><p id="share-status" role="status" class="hint"></p></dialog>
@@ -144,21 +125,30 @@ dialog{background:#101610;color:#eee;border:1px solid #47845b;border-radius:12px
 // ==========================================
 // CLINE TV SHOW SYSTEM · SOURCE CATALOG
 // ==========================================
-// Christmas schedule. Program titles and media URLs live only in the channel files.
-const LIBRARY_SOURCES = [
-    {"name": "1", "label": "CHRISTMAS CLASSICS", "file": "library/christmas/ch-01.md", "kind": "video"},
-    {"name": "2", "label": "SANTA & FRIENDS", "file": "library/christmas/ch-02.md", "kind": "video"},
-    {"name": "3", "label": "HOLIDAY CARTOONS", "file": "library/christmas/ch-03.md", "kind": "video"},
-    {"name": "4", "label": "CHRISTMAS MOVIES", "file": "library/christmas/ch-04.md", "kind": "video"},
-    {"name": "5", "label": "CHRISTMAS AT HOME", "file": "library/christmas/ch-05.md", "kind": "video"},
-    {"name": "6", "label": "HOLIDAY VARIETY", "file": "library/christmas/ch-06.md", "kind": "video"},
-    {"name": "7", "label": "CHRISTMAS FANTASY", "file": "library/christmas/ch-07.md", "kind": "video"},
-    {"name": "8", "label": "HOLIDAY MYSTERIES", "file": "library/christmas/ch-08.md", "kind": "video"},
-    {"name": "9", "label": "SCROOGE & DICKENS", "file": "library/christmas/ch-09.md", "kind": "video"},
-    {"name": "10", "label": "WINTER TALES", "file": "library/christmas/ch-10.md", "kind": "video"},
-    {"name": "11", "label": "CHRISTMAS DRAMA", "file": "library/christmas/ch-11.md", "kind": "video"},
-    {"name": "12", "label": "CHRISTMAS PAST", "file": "library/christmas/ch-12.md", "kind": "video"}
-];
+const LIBRARY_SOURCES = Array.from({length:12}, (_,i) => ({
+    name: String(i+1),
+    file: 'library/channels/ch-' + String(i+1).padStart(2,'0') + '.md'
+}));
+const titleOrder = new Intl.Collator('en', {numeric:true, sensitivity:'base', ignorePunctuation:true});
+const programLookup = new Map();
+// Retain links for 13 alternate URL spellings and two previously replaced prints.
+const previousProgramIds = new Map(Object.entries({
+    "1mh6apq-108ugma-1": "1c4lnj6-1nmgf52-1",
+    "12sd4n5-pn55yx-1": "151lhcw-fs6fvi-1",
+    "1bvrgj2-17afm3q-1": "3udnsl-1epbar1-1",
+    "stfasj-1b1fr8j-1": "zpnjkt-1wthvxd-1",
+    "lfldfd-11jvjfd-1": "6oqf7l-1bbtvkp-1",
+    "u4pggd-5uvotl-1": "11i1urc-5mvvq6-1",
+    "12alkn7-185m3q3-1": "1m0n92p-tx1scd-1",
+    "4ht000-14i3h48-1": "o9aom3-1py6gg3-1",
+    "6zsq4i-1xc6jgs-1": "1yod7hk-12el05u-1",
+    "vdg771-q64vql-1": "1w8fliv-10dpl7b-1",
+    "1loa19h-gtsq5d-1": "1fnzb05-169l9v5-1",
+    "ypsnnm-mhzeo-1": "1r0b68c-17pz0hi-1",
+    "gu7t7x-ac7825-1": "r7rswi-131fvdc-1",
+    "1wu3r3s-16ezayu-1": "1j38m9h-zf0zfh-1",
+    "d311gg-15g3128-1": "1uflcca-1m0ya18-1"
+}));
 
 let categories = [];
 let programIds = [];
@@ -177,167 +167,89 @@ function parseProgramLibrary(markdown) {
 }
 
 async function loadProgramLibraries() {
-    const seen = new Set();
-    let total = 0;
-    const loaded = [];
-
-    // Fetch together, then assign duplicate URLs in dial order.
     const lists = await Promise.allSettled(LIBRARY_SOURCES.map(async source => {
-        const response = await fetch(source.file, {cache:"no-cache"});
-        if (!response.ok) throw new Error(source.file + " HTTP " + response.status);
+        const response = await fetch(source.file, {cache:'no-cache'});
+        if (!response.ok) throw new Error(source.file + ' HTTP ' + response.status);
         return parseProgramLibrary(await response.text());
     }));
-    for (const [index, result] of lists.entries()) {
-        const source = LIBRARY_SOURCES[index];
-        if (result.status === "rejected") {
-            console.warn("Skipping unavailable channel", source.name, result.reason);
+    const seen = new Set();
+    categories = [];
+    programLookup.clear();
+    // Keep each dial number stable even if one file is temporarily unavailable.
+    for (const [i,result] of lists.entries()) {
+        const source = LIBRARY_SOURCES[i];
+        if (result.status === 'rejected') {
+            console.warn('Skipping unavailable channel', source.name, result.reason);
             continue;
         }
-        const items = result.value;
-        const unique = [];
-        for (const item of items) {
-            if (seen.has(item.u)) continue;
-            seen.add(item.u);
-            unique.push(item);
-        }
-        if (!unique.length) continue;
-        loaded.push({...source,content:unique});
-        total += unique.length;
-    }
-
-    categories = loaded;
-    // Keep old share links and saved positions when a station switches copies.
-    const legacyIds = {
-        '1:1j38m9h-zf0zfh': '1wu3r3s-16ezayu', // A Charlie Brown Christmas
-        '7:1uflcca-1m0ya18': 'd311gg-15g3128'  // The Nightmare Before Christmas
-    };
-    programIds = categories.map(c => {
-        const occurrences = new Map();
-        return c.content.map(item => {
-            const hash = itemId(item.u);
-            const base = item.id || legacyIds[c.name + ':' + hash] || hash;
-            const n = (occurrences.get(base) || 0) + 1;
-            occurrences.set(base, n);
-            return base + "-" + n;
+        const content = result.value.filter(item => {
+            let key = item.u;
+            try { key = decodeURI(key); } catch { /* Compare malformed escapes literally. */ }
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
         });
-    });
-
-    if (!total) throw new Error("Station libraries contain no programs.");
-    console.info(`CLINE TV catalog loaded: ${total} programs across ${categories.length} channels.`);
-    return total;
+        content.sort((a,b) => titleOrder.compare(a.n,b.n));
+        if (content.length) categories.push({...source, content});
+    }
+    if (!categories.length) throw new Error('No programs loaded.');
+    programIds = categories.map((c,ci) => c.content.map((item,vi) => {
+        const base = itemId(item.u);
+        let n = 1;
+        while (programLookup.has(base + '-' + n)) n++;
+        const id = base + '-' + n;
+        programLookup.set(id,{ci,vi});
+        return id;
+    }));
+    console.info(`CLINE TV catalog loaded: ${seen.size} programs across ${categories.length} channels.`);
+    return seen.size;
 }
+
+// A shared URL or resume point follows the program when it changes channels.
+function findProgram(id) {
+    return programLookup.get(previousProgramIds.get(id) || id);
+}
+
 // ==========================================
 // SHOW SYSTEM ENGINE & AUDIO SYNTHESIS
 // ==========================================
-// Seasonal 12-channel broadcast libraries are the player source of truth. The channel files contain the catalog; index.html contains player mechanics only.
 let currentCategoryIndex=0, currentVideoIndex=0, tunerDeg=0, categoryDeg=0;
 let audioCtx=null, audioScopeFrame=null, radioStars=[], osdTimeout;
 const player=document.getElementById('player'), audioPlayer=document.getElementById('audio-player');
 const volumeKnob=document.getElementById('volume-knob'), audioStage=document.getElementById('audio-stage'), audioScope=document.getElementById('audio-scope');
-const MAX_RETRIES=4, STORAGE_KEY='cline-tv-christmas-2026';
+const MAX_RETRIES=4, STORAGE_KEY='cline-tv-numbered-12-v1';
 let session=null, generation=0, transitionTimer=null, lastSave=0;
 const failedSelections=new Set();
-function readPreferences(){
-    try { const p=JSON.parse(localStorage.getItem(STORAGE_KEY)); return p && typeof p==='object' && !Array.isArray(p) ? p : {}; } catch { return {}; }
+function readPreferences(key=STORAGE_KEY){
+    try { const p=JSON.parse(localStorage.getItem(key)); return p && typeof p==='object' && !Array.isArray(p) ? p : {}; } catch { return {}; }
 }
 const preferences=readPreferences();
 if(!preferences.channels || typeof preferences.channels!=='object' || Array.isArray(preferences.channels)) preferences.channels={};
 if(!Array.isArray(preferences.favorites)) preferences.favorites=[];
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(preferences));}catch{/* Playback works when browser storage is unavailable. */}}
-// Draw only on the cabinet rim. Resizing and the lights switch are the only redraws.
-function setupChristmasTrim(){
-    const art = document.getElementById('frame-art');
-    const cabinet = document.getElementById('cabinet');
-    const button = document.getElementById('lights');
-    const ctx = art.getContext('2d');
-    if (!ctx) { button.hidden = true; return; }
-
-    function draw(){
-        if (art.hidden) return;
-        const w = cabinet.clientWidth, h = cabinet.clientHeight;
-        if (!w || !h) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2, 4096 / Math.max(w,h));
-        art.width = Math.round(w*dpr);
-        art.height = Math.round(h*dpr);
-        ctx.scale(dpr,dpr);
-        const size = Math.max(6, parseFloat(getComputedStyle(cabinet).paddingLeft)-1);
-        // Keep the same evergreen sprigs when the lights are switched back on.
-        let seed = 199;
-        const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-        const needles = ['#0b392a','#146343','#37664a','#789058','#063126'];
-        const bulbs = ['#ff3043','#ffda62','#46c4ff','#ff9d3b','#e22046','#45e6ae'];
-
-        function line(x,y,X,Y,thickness,color){
-            ctx.beginPath();
-            ctx.moveTo(x,y);
-            ctx.lineTo(X,Y);
-            ctx.lineWidth = thickness;
-            ctx.strokeStyle = color;
-            ctx.stroke();
-        }
-        function lamp(x,y,r,color){
-            const g = ctx.createRadialGradient(x-r*.34,y-r*.42,0,x,y,r);
-            g.addColorStop(0,'#fffde0');
-            g.addColorStop(.46,color);
-            g.addColorStop(1,'#421724');
-            ctx.shadowColor = color;
-            ctx.shadowBlur = r*dpr*1.6;
-            ctx.beginPath();
-            ctx.arc(x,y,r,0,Math.PI*2);
-            ctx.fillStyle = g;
-            ctx.fill();
-            ctx.shadowBlur = 0;
-        }
-        function edge(length,side){
-            const height = x => size*(.41+.12*Math.sin(x*6*Math.PI/length));
-            for(let x=0; x<length; x+=1.8){
-                const y=height(x);
-                line(x,y,x+2,height(x+2),size*.36,'#0b3022');
-                for(let j=0; j<6; j++){
-                    const l=size*(.32+.55*random()), dy=(j%2?1:-1)*l*(.16+random()*.53);
-                    line(x,y,x+l*(x<length/2?-1:1),y+dy,1.35,needles[Math.floor(5*random())]);
-                }
-            }
-            const n = Math.ceil(length/(size*2.5));
-            for(let i=0; i<n; i++){
-                const x=(i+.5)*length/n, y=height(x);
-                line(x,y,x,y+size*.15,2,'#c89842');
-                lamp(x,y+size*.15,size*(side ? .21 : .245),bulbs[i%bulbs.length]);
-            }
-        }
-        for(let j=0; j<4; j++){
-            ctx.save();
-            ctx.translate([0,w,w,0][j],[0,0,h,h][j]);
-            ctx.rotate(Math.PI*.5*j);
-            edge(j%2?h:w,j%2);
-            ctx.restore();
-        }
-        for(const x of [size*.62,w-size*.62])for(const y of [size*.6,h-size*.6]){
-            lamp(x,y,size*.51,'#dc1728');
-            lamp(x+(x<w/2?1:-1)*size*.8,y,size*.31,'#f8c556');
+// Import once, leaving the older editions' settings intact for rollback.
+function importEarlierSettings(){
+    if (preferences.imported || categories.length !== LIBRARY_SOURCES.length) return;
+    for (const key of ['cline-tv-show-system-1','cline-tv-christmas-2026']) {
+        const old=readPreferences(key);
+        if (typeof old.volume==='number') preferences.volume=old.volume;
+        if (typeof old.muted==='boolean') preferences.muted=old.muted;
+        if (!old.channels || typeof old.channels!=='object') continue;
+        // The last selection wins when several previous stations now share a number.
+        const entries=Object.entries(old.channels);
+        entries.sort(([a],[b]) => Number(a===old.lastChannel)-Number(b===old.lastChannel));
+        for (const [channel,saved] of entries) {
+            const target=findProgram(saved?.id);
+            if (!target) continue;
+            const {ci,vi}=target, name=categories[ci].name;
+            preferences.channels[name]={id:programIds[ci][vi],time:validTime(saved.time)};
+            if (channel===old.lastChannel) preferences.lastChannel=name;
+            if (Array.isArray(old.favorites) && old.favorites.includes(channel) &&
+                !preferences.favorites.includes(name)) preferences.favorites.push(name);
         }
     }
-    function apply(){
-        art.hidden = preferences.lights === false;
-        button.setAttribute('aria-pressed',String(!art.hidden));
-        button.textContent = art.hidden ? 'Lights off' : 'Lights on';
-        draw();
-    }
-    button.addEventListener('click',()=>{
-        preferences.lights = art.hidden;
-        persist();
-        apply();
-    });
-    apply();
-    if ('ResizeObserver' in window) new ResizeObserver(draw).observe(cabinet);
-    else window.addEventListener('resize',draw);
-}
-
-try { setupChristmasTrim(); }
-catch (error) {
-    document.getElementById('frame-art').hidden = true;
-    document.getElementById('lights').hidden = true;
-    console.warn('Christmas trim unavailable', error);
+    preferences.imported=true;
+    persist();
 }
 function savedChannel(c){const p=preferences.channels[c.name];return p && typeof p==='object'?p:{};}
 function validTime(t){return typeof t==='number' && Number.isFinite(t) && t>=0 ? t : 0;}
@@ -380,7 +292,7 @@ function updateTitleDisplay(text, transient=false){
 function setStatus(text, transient=false){document.getElementById('playback-status').textContent=text;updateTitleDisplay(text || currentItem().n,transient);}
 function updateNow(){
     const c=categories[currentCategoryIndex];
-    document.getElementById('now-title').textContent=`CH ${c.name} · ${c.label} · ${currentVideoIndex+1}/${c.content.length} — ${currentItem().n}`;
+    document.getElementById('now-title').textContent=`CH ${c.name} · ${currentVideoIndex+1}/${c.content.length} — ${currentItem().n}`;
     const [ci,vi]=nextSelection();
     document.getElementById('next-title').textContent=`Up next: ${categories[ci].content[vi].n} · CH ${categories[ci].name}`;
     document.getElementById('favorite').setAttribute('aria-pressed',String(preferences.favorites.includes(c.name)));
@@ -388,7 +300,7 @@ function updateNow(){
     document.getElementById('t-knob').style.transform=`rotate(${tunerDeg}deg)`;
     document.getElementById('s-knob').style.transform=`rotate(${categoryDeg}deg)`;
     document.getElementById('channel-readout').textContent=c.name;
-    document.getElementById('s-knob').setAttribute('title',`CH ${c.name} · ${c.label} · click next / swipe up or down`);
+    document.getElementById('s-knob').setAttribute('title',`CH ${c.name} · click next / swipe up or down`);
     document.getElementById('t-knob').setAttribute('title',`${currentVideoIndex+1} / ${c.content.length} · ${currentItem().n}`);
 }
 function nextSelection(){return currentVideoIndex+1<categories[currentCategoryIndex].content.length?[currentCategoryIndex,currentVideoIndex+1]:[(currentCategoryIndex+1)%categories.length,0];}
@@ -602,31 +514,19 @@ function openGuide(){
     document.getElementById('guide').showModal();
     if (window.matchMedia('(pointer:fine)').matches) document.getElementById('guide-search').focus();
 }
-function setupGuideShortcuts(){
-    const select=document.getElementById('guide-channel');
-    for (const button of document.querySelectorAll('[data-station]')){
-        const name=button.dataset.station;
-        if(name!=='all' && !categories.some(c=>c.name===name)){button.hidden=true;continue;}
-        button.addEventListener('click',()=>{
-            select.value=name;
-            document.getElementById('guide-search').value='';
-            renderGuide();
-        });
-    }
-}
 const GUIDE_BATCH=100;
 let guideMatches=[],guideShown=0;
 function renderGuide(){
     const q=document.getElementById('guide-search').value.trim().toLowerCase(),filter=document.getElementById('guide-channel').value;
     document.getElementById('guide-results').replaceChildren();guideMatches=[];guideShown=0;
     document.getElementById('guide-results').scrollTop=0;
-    for(const b of document.querySelectorAll('[data-station]')){
-        b.setAttribute('aria-pressed',String(b.dataset.station===filter));
-    }
     const words=q.split(/\s+/);
     categories.forEach((c,ci)=>{
         if(filter==='favorites'&&!preferences.favorites.includes(c.name) || filter!=='all'&&filter!=='favorites'&&filter!==c.name)return;
-        c.content.forEach((item,vi)=>{if(words.every(word=>`${item.n} ${c.label}`.toLowerCase().includes(word)))guideMatches.push({ci,vi});});
+        c.content.forEach((item,vi)=>{
+            const title=item.n.toLowerCase();
+            if (words.every(word=>title.includes(word))) guideMatches.push({ci,vi});
+        });
     });
     showMoreGuide();
 }
@@ -651,10 +551,11 @@ function shareSelection(){
 }
 async function copyShareLink(){const input=document.getElementById('share-url');try{await navigator.clipboard.writeText(input.value);document.getElementById('share-status').textContent='Link copied.';}catch{input.focus();input.select();document.getElementById('share-status').textContent='Select and copy the link above.';}}
 function parseSelection(hash){
-    const p=new URLSearchParams(hash.replace(/^#/,''));if(!p.has('ch')&&!p.has('program'))return null;
-    const ci=categories.findIndex(c=>c.name===p.get('ch'));if(ci<0)return false;
-    const vi=programIds[ci].indexOf(p.get('program'));if(vi<0)return false;
-    const t=Number(p.get('t')||0);return{ci,vi,time:validTime(t)};
+    const p=new URLSearchParams(hash.replace(/^#/,''));
+    if (!p.has('ch') && !p.has('program')) return null;
+    const match=findProgram(p.get('program'));
+    if (!match) return false;
+    return {...match,time:validTime(Number(p.get('t')||0))};
 }
 let playerOrientationLocked=false;
 function releasePlayerOrientation(){
@@ -757,22 +658,21 @@ window.addEventListener('hashchange',()=>{const p=parseSelection(location.hash);
 window.onload=async()=>{
     try{
         await loadProgramLibraries();
+        importEarlierSettings();
         makeTicks('t-ring',100);makeTicks('s-ring',categories.length);
         enableKnobSwipe(document.getElementById('t-knob'),tune);enableKnobSwipe(document.getElementById('s-knob'),changeCategory);
         const volume=preferences.volume;
         volumeKnob.value=String(typeof volume==='number'&&Number.isFinite(volume)&&volume>=0&&volume<=1?volume:0.7);
         categories.forEach(c=>{
             const o=document.createElement('option');
-            o.value=c.name;o.textContent=`CH ${c.name} · ${c.label}`;
+            o.value=c.name;o.textContent=`CH ${c.name}`;
             document.getElementById('guide-channel').appendChild(o);
         });
-        setupGuideShortcuts();
         const p=parseSelection(location.hash);
         if(p) choose(p.ci,p.vi,{time:p.time,delay:false});
         else {
             const fallback=categories.findIndex(c=>c.name===preferences.lastChannel);
-            const firstRun=categories.findIndex(c=>c.name==='3');
-            const ci=fallback>=0?fallback:Math.max(0,firstRun);
+            const ci=fallback>=0?fallback:0;
             const saved=savedChannel(categories[ci]);
             const vi=Math.max(0,programIds[ci].indexOf(saved.id));
             choose(ci,vi,{delay:false});
