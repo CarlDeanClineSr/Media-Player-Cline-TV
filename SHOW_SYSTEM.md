@@ -1,20 +1,30 @@
-# Cline Classic TV
+# Picture Show
 
-The dial has 12 numbered channels. The player reads only the Markdown files in [library/channels](library/channels). No category labels, radio mode or external catalog service are required.
+[Picture Show](https://www.imperialphysicsobservatory.org/) opens the illustrated movie guide. The regular player streams from the Archive only after Play. The [Classic TV cabinet](https://www.imperialphysicsobservatory.org/classic.html) keeps the old controls, favorites and channel resume positions. Old links using a channel, program ID and time still open that cabinet.
 
-- CH 1 opens with a handpicked alphabetical selection from different Archive.org records.
-- CH 2 through CH 12 carry the rest alphabetically. The Star Trek and Star Trek Continues episodes stay together on CH 9.
-- The Guide combines all twelve in one A–Z list and can filter by channel, favorite or title. Shared links follow the video across channels.
-- The first visit starts on CH 1 unless a valid shared link is present. Later visits resume as before. Each channel remembers one program.
+The [A–Z guide](https://www.imperialphysicsobservatory.org/guide.html) searches titles, years and synopses. Every movie has an HTML page, a poster, a synopsis, sharing metadata and its Archive source. The site also includes the existing Star Trek episode guide. My list and playback progress are local to the browser.
 
-## Selecting films
+## Programming
 
-The [film review page](https://www.imperialphysicsobservatory.org/review.html) is separate from the player. Run a search there to compare recent interest, total views and viewer reviews. Use **Check files** to see whether an item lists a public MP4 and a runtime. A collection can have many movies under one view count. Verify the actual film, availability, picture, sound and permissions before approving a new entry. Search results never publish automatically.
+- The twelve files under [library/channels](library/channels/) are the shared playback source. CH 1 has the handpicked selection. CH 2 through CH 12 carry the remaining films in order. Star Trek and Star Trek Continues remain together on CH 9.
+- Use one Markdown bullet per program with its title, a spaced em dash and a direct HTTPS video URL. Use each file once. Keep each channel in alphabetical order.
+- Only reviewed programs belong in these files. Check content, availability, rights, picture and sound before adding a new program. The separate [film review tool](review.html) searches Archive metadata and never adds results. Older lists are historical references.
+- Movie details live in [_picture-show/films.json](_picture-show/films.json), keyed by the same program IDs as Classic TV. Use a unique numbered WebP file under art for each film. The two Star Trek series reuse their respective series artwork.
+- To change the lineup, edit the source lists, descriptions and artwork first. Run the build below. If a new ID needs a description, the build reports its ID. Check any obsolete pages before removing them. Update the featured movie and poster selection in the generator if CH 1 changes.
 
-Keep recognizable feature films and Star Trek. Leave out other series, short clips, NOVA, radio and obscure black-and-white 1950s films. Use [the existing exclusions](library/CONTENT_REVIEW_HOLD.md). Treat the files in older libraries as historical references only.
+## Build and verify
 
-## Maintaining the dial
+Run these commands from the repository root. The generator uses Node.js built-ins. The optional Classic TV test also uses Python 3.
 
-Use one bullet per program with a title, a spaced em dash and a direct video URL. Put a selection in only one channel. When moving a pick onto CH 1, remove the previous entry to avoid duplicates. Sort by title within each channel, comparing numbers numerically and ignoring case and punctuation. The player accepts MP4, M4V, WebM and OGV.
+```sh
+node _picture-show/build.cjs
+node _picture-show/verify.cjs
+node _picture-show/legacy_test.cjs
+python3 _picture-show/classic_test.py .
+```
 
-The December 29 edit uses only previously listed files. The 5,320-entry edition remains on branch `backup/numbered-5320-0c5bcce`. The seasonal edition is on `backup/christmas-199-470c292`.
+Commit the generated files with the source changes. Pages serves the static files directly. No build service, database or video storage is needed. The generator reads the public hostname from CNAME and generates the sitemap and search metadata. Personal lists stay out of the sitemap.
+
+## Previous versions
+
+The branch `backup/classic-226-08cf326` is the last cabinet-first version. The earlier 5,320-program and seasonal versions are preserved on `backup/numbered-5320-0c5bcce` and `backup/christmas-199-470c292`.
