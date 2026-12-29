@@ -96,11 +96,14 @@ function directory(list){
 }
 directory(false);directory(true);
 const special={15:'The guide uses the 1972 premiere year. The Archive record lists 1974.',37:'The source file omits the year. This listing assumes the 2019 film.',53:'The guide uses the 1972 release year. The Archive record lists 1976.',56:'The source file omits the year. This listing assumes the 2014 tornado film.',111:'Listed here under 1968, the year of the early screenings. The general release was in 1969.',122:'This recording also includes part of another film after the feature.'};
-const mature=new Set([10,12,13,74,85,126,134]);
+const broadcasts=require("./broadcasts.json");
+const mature=new Set([168,169,176,178,181,10,12,13,74,85,126,134]);
 function details(o){
  const a='../../',img=art(o);
  const ch=C.filter(x=>x.channel===o.channel);
  const index=ch.indexOf(o);
+ const extra=broadcasts[o.art];
+ if(extra)assert(extra.url.startsWith('https://archive.org/download/the-abc-sunday-night-at-the-movies/')&&extra.url.endsWith('.mp4'));
  const collection=o.series==='Kolchak';
  const other=ch.filter(x=>collection ? x.series===o.series : x.episode===o.episode && !x.clip);
  const shelf=collection?other:ch;
@@ -116,15 +119,16 @@ function details(o){
  <div class="cinemabar"><strong>${safe(display)}</strong><button id="return" class="textbtn">Back to details</button></div>
  <video controls playsinline preload="none" data-stream="${safe(o.stream)}" aria-label="${safe(title(o))}" id="movie"></video>
  <div id="loading" role="status" hidden></div>
- <div class="cinemabar utility"><button id="retry" hidden>Retry</button><button id="restart">Start over</button><a href="${a}guide.html?ch=${o.channel}">Channel ${o.channel} guide</a><a href="${safe(o.source)}" target="_blank" rel="noopener noreferrer">Archive source</a><a data-classic href="${safe(classic(o))}" target="_blank" rel="noopener noreferrer">Classic TV</a></div></section>
+ <div class="cinemabar utility"><button id="retry" hidden>Retry</button><button id="restart">Start over</button><a href="${a}guide.html?ch=${o.channel}">Channel ${o.channel} guide</a><a data-source href="${safe(o.source)}" target="_blank" rel="noopener noreferrer">Archive source</a><a data-classic href="${safe(classic(o))}" target="_blank" rel="noopener noreferrer">Classic TV</a></div></section>
  <section class="feature" data-item="${o.id}" id="details" style="--scene:url('${a}${img}')">
  <div class="wrap"><div class="crumb"><a href="${a}guide.html" id="backguide">Guide A–Z</a><span aria-hidden="true">/</span><a href="${a}guide.html?ch=${o.channel}">Channel ${o.channel}</a></div>
  <div class="featurebox"><img class="featurepic" src="${a}${img}" width="310" height="395" alt="${safe('Illustration for '+title(o))}">
  <div class="copy"><div class="meta"><a href="${a}guide.html?ch=${o.channel}">CH ${pad(o.channel)}</a><span class="dot"></span><span>${safe(info)}</span></div><h1>${safe(display)}</h1>
  ${o.episode&&!collection?'':`<p>${safe(description)}</p>`}${annotation?`<div class="annotation">${safe(annotation)}</div>`:''}
+ ${extra?`<label class="version">Version <select id="version"><option value="">${safe(o.edition||'Main version')}</option><option value="${safe(extra.url)}">ABC · ${safe(extra.date)}</option></select></label>`:''}
  <div class="buttons"><button class="action primary" id="start">${icon('watch')}<span>Play ${o.clip?'clip':o.episode?'episode':'movie'}</span></button>${save(o)}<button class="action share" id="share" aria-label="Copy page link" title="Copy page link">${icon('share')}</button></div>
  <div id="manual" hidden><label>Page address <input readonly /></label></div>
- <div class="tvlinks"><a data-classic href="${safe(classic(o))}" target="_blank" rel="noopener noreferrer">${icon('tv')}Classic TV</a><span>·</span><a rel="noopener noreferrer" target="_blank" href="${safe(o.source)}">Internet Archive source</a></div>
+ <div class="tvlinks"><a data-classic href="${safe(classic(o))}" target="_blank" rel="noopener noreferrer">${icon('tv')}Classic TV</a><span>·</span><a rel="noopener noreferrer" target="_blank" data-source href="${safe(o.source)}">Internet Archive source</a></div>
  <noscript>Use Classic TV to watch. The in-page player requires JavaScript.</noscript>
  </div></div></div></section>
  <div class="wrap"><nav class="neighbors" aria-label="Programs on Channel ${o.channel}">${neighbor(-1,'Previous on CH '+pad(o.channel))}${neighbor(1,'Next on CH '+pad(o.channel))}</nav>

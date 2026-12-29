@@ -30,3 +30,7 @@ Commit the generated files with the source changes. Pages serves the static file
 ## Previous versions
 
 The branch `backup/classic-226-08cf326` is the last cabinet-first version. The earlier 5,320-program and seasonal versions are preserved on `backup/numbered-5320-0c5bcce` and `backup/christmas-199-470c292`.
+
+## ABC editions
+
+The guide keeps one entry per title. The version menu on selected Picture Show pages reads alternate broadcasts from `_picture-show/broadcasts.json`, keyed by the title's unique art number. Alternate broadcasts save progress separately. Classic TV plays the main edition. The feature-length Salvage 1 and Lois & Clark pilots and the Superman making-of special are listed as standalone features.

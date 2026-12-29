@@ -129,7 +129,19 @@ form.addEventListener('focusout',e=>{if(!form.contains(e.relatedTarget))hide()})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 if(mode!=='details')return;
 const detail=$('#details'),id=detail.dataset.item,o=byId.get(id),cinema=$('#cinema'),movie=$('#movie'),go=$('#start'),msg=$('#loading'),retry=$('#retry');
-const timekey=posKey+id;
+const version=$('#version'),primaryStream=movie.dataset.stream,source=$('[data-source]')?.href;
+let timekey=posKey+id;
+function selectVersion(){
+ const url=version?.value;
+ movie.dataset.stream=url||primaryStream;
+ timekey=posKey+id+(url?'.abc':'');
+ for(const a of $$('[data-source]'))a.href=url?'https://archive.org/details/the-abc-sunday-night-at-the-movies':source;
+ for(const a of $$('[data-classic]')){
+  a.hidden=!!url;
+  if(a.previousElementSibling?.tagName==='SPAN')a.previousElementSibling.hidden=!!url;
+ }
+ setButton()
+}
 const back=$('#backguide');
 try{
  const r=new URL(document.referrer);
@@ -145,7 +157,7 @@ const format=sec=>{const s=Math.floor(sec);return [Math.floor(s/3600),Math.floor
 function setButton(){
  // Read an existing cabinet position for this movie until Picture Show saves its own.
  const old=read('cline-tv-movies-12-v1',{})?.channels?.[o.channel];
- const t=Number(read(timekey,old?.id===id?old.time:0));resume=Number.isFinite(t)&&t>=8?t:0;
+ const t=Number(read(timekey,!version?.value&&old?.id===id?old.time:0));resume=Number.isFinite(t)&&t>=8?t:0;
  go.querySelector('span').textContent=resume?'Resume '+format(resume):'Play '+(o.clip?'clip':o.episode?'episode':'movie');
  updateLinks(resume)
 }
@@ -156,7 +168,7 @@ function save(){
  put(timekey,Math.floor(at));updateLinks(at)
 }
 function state(text,err=false){msg.textContent=text;msg.hidden=!text;retry.hidden=!err}
-function fail(){clearTimeout(slow);if(playing)state('The Archive stream could not start here. Retry, open its source or try Classic TV.',true)}
+function fail(){clearTimeout(slow);if(playing)state('The Archive stream could not start here. Retry or open the Archive source.',true)}
 function start(t=0){
  playing=true;desired=t;detail.hidden=true;cinema.hidden=false;clearTimeout(slow);
  state('Connecting to Internet Archive…');
@@ -176,7 +188,8 @@ movie.addEventListener('error',fail);
 movie.addEventListener('timeupdate',()=>{if(Date.now()-tick>3500){save();tick=Date.now()}});
 movie.addEventListener('pause',save);movie.addEventListener('ended',()=>{put(timekey,0);state('Finished. Choose another program below or start over.')});
 window.addEventListener('pagehide',()=>{save();movie.pause()});
-window.addEventListener('pageshow',setButton);setButton();
+if(version)version.onchange=selectVersion;
+window.addEventListener('pageshow',selectVersion);selectVersion();
 for(const a of $$('[data-classic]'))a.addEventListener('click',()=>{
  if(playing){movie.pause();save()}
 });

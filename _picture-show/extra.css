@@ -40,3 +40,6 @@ video{display:block;background:#000;width:100%;object-fit:contain;max-height:78d
 .hero.alternate:before{background-position:center 19%;background-size:cover;bottom:auto;height:70vw}
 .hero.alternate:after{background:linear-gradient(transparent 22vw,var(--bg) 70vw)}
 }
+
+.version{display:flex;gap:12px;align-items:center;margin:16px 0;color:var(--muted)}
+.version select{font:inherit;font-size:1rem;background:#111f30;color:var(--cream);border:1px solid #7a8796;border-radius:8px;min-height:44px;padding:0 12px;max-width:74%}
