@@ -59,7 +59,7 @@ assert.equal(find('Kolchak episodes').length,20);
 assert.equal(find('Kolchak 1x12')[0].name,'Mr. R.I.N.G.');
 assert.equal(find('mr ring')[0].name,'Mr. R.I.N.G.');
 assert.equal(find('kolchak s00e02')[0].name,'The Night Strangler');
-assert.equal(find('Duel')[0].clip,true);
+assert.equal(find('Duel')[0].page,'movies/duel-1971/');
 assert(!find('movies').some(item=>item.clip));
 assert.equal(find('Home Alone')[0].year,'1990');
 assert.equal(find('Home Alone 2')[0].year,'1992');

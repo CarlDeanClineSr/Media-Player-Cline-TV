@@ -2,7 +2,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('n
 const entries=require('./source.cjs');
 process.chdir(path.resolve(__dirname,'..'));
 const read=p=>fs.readFileSync(p,'utf8');
-const files=['index.html','guide.html','my-list.html',...['movies','episodes','clips'].flatMap(d=>fs.readdirSync(d).map(folder=>d+'/'+folder+'/index.html'))];
+const files=['index.html','guide.html','my-list.html',...['movies','episodes','clips'].filter(d=>fs.existsSync(d)).flatMap(d=>fs.readdirSync(d).map(folder=>d+'/'+folder+'/index.html'))];
 const origin='https://'+read('CNAME').trim();
 assert(fs.existsSync('classic.html'));
 assert(read('robots.txt').includes(origin+'/sitemap.xml'));

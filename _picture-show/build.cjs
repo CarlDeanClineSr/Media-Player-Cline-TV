@@ -19,7 +19,7 @@ const order=[...C].sort((a,b)=>compare.compare(a.sortTitle||title(a),b.sortTitle
 const pics=new Set(),pages=new Set();
 const guideFilms=order.filter(o=>!o.episode&&!o.clip);
 const clips=order.filter(o=>o.clip);
-const totalText=`${guideFilms.length} movies, ${C.length-guideFilms.length-clips.length} TV episodes and ${clips.length} ${clips.length===1?'clip':'clips'}`;
+const totalText=clips.length===0 ? `${guideFilms.length} movies and ${C.length-guideFilms.length} TV episodes` : `${guideFilms.length} movies, ${C.length-guideFilms.length-clips.length} TV episodes and ${clips.length} ${clips.length===1?'clip':'clips'}`;
 for(const o of C){
  o.page=(o.clip?'clips/':o.episode?'episodes/':'movies/')+slug(o.title+(o.year?' '+o.year:''))+'/';
  assert(!pages.has(o.page));pages.add(o.page);
@@ -75,8 +75,9 @@ const scene=C.filter(o=>o.channel===1&&[2,3,4,5,6,7,8,9,11,12,13,14].includes(o.
 const home=`<section id="home"><div class="hero"><div class="intro"><div class="meta"><a href="guide.html?ch=1">CHANNEL 01</a><span class="dot"></span>1977</div>
 <h1>Close Encounters <br>of the Third Kind</h1>
 <p>A power outage, lights in the sky and a mountain that an Indiana lineman can’t get out of his head.</p>
-<div class="buttons"><a class="action primary" href="${first.page}">View movie</a>${save(first)}</div></div></div>
-<div class="wrap"><div class="titlebar"><h2>More on Channel 1</h2><a class="textbtn" href="guide.html?ch=1">See all ${C.filter(o=>o.channel===1).length}</a></div>
+<div class="buttons"><a class="action primary" href="${first.page}">View movie</a>${save(first)}</div>
+<div id="browse" hidden><button aria-label="Previous movie">←</button><span></span><button aria-label="Next movie">→</button></div></div></div>
+<div class="wrap"><div class="titlebar"><h2>Channel 1 highlights</h2><a class="textbtn" href="guide.html?ch=1">See all ${C.filter(o=>o.channel===1).length}</a></div>
 <div class="grid">${scene.map(o=>card(o)).join('')}</div>
 <a class="bottom" href="guide.html">Browse all 12 channels</a></div></section>`;
 layout('index.html','Picture Show | Classic Movies, Science Fiction & Star Trek','Browse 12 channels of movies, Star Trek and Kolchak: The Night Stalker. Find a film by title, year or story, read the synopsis and save picks in your own watchlist.',home,'art/wyoming.webp');

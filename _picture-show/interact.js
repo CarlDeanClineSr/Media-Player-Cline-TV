@@ -71,6 +71,37 @@ function restore(){
  search.value=p.get('q')||'';showRows()}
 }
 restore();window.addEventListener('pageshow',restore);
+const browse=$('#browse');
+if(browse){
+ const hero=$('.hero'),heading=$('.hero h1'),desc=$('.hero p'),meta=$('.hero .meta'),save=$('.hero [data-save]');
+ const original=heading.innerHTML,opening=desc.textContent;
+ const priority=[1,140,165,166,142,141];
+ const films=programs.filter(o=>!o.episode&&!o.clip);
+ const deck=[...priority.map(n=>films.find(o=>o.art===n)).filter(Boolean),...films.filter(o=>!priority.includes(o.art))];
+ const key='picture-show.spotlight',label=browse.querySelector('span');
+ let index=Math.max(0,deck.findIndex(o=>o.id===read(key,'')));
+ heading.setAttribute('aria-live','polite');
+ function display(step){
+  index=(index+step+deck.length)%deck.length;
+  const film=deck[index],first=film.art===1;
+  if(step)put(key,film.id);
+  if(first)heading.innerHTML=original;else heading.textContent=film.name||film.title;
+  hero.classList.toggle('alternate',!first);
+  if(first)hero.style.removeProperty('--hero');
+  else hero.style.setProperty('--hero','url("art/'+film.art+'.webp")');
+  desc.textContent=first?opening:film.summary;
+  const link=meta.querySelector('a');
+  link.href='guide.html?ch='+film.channel;
+  link.textContent='CHANNEL '+String(film.channel).padStart(2,'0');
+  meta.lastChild.textContent=film.year;
+  $('.hero .primary').href=film.page;
+  save.dataset.save=film.id;update(save);
+  label.textContent=(index+1)+' / '+deck.length;
+ }
+ browse.firstElementChild.onclick=()=>display(-1);
+ browse.lastElementChild.onclick=()=>display(1);
+ display(0);browse.hidden=false;
+}
 window.addEventListener('storage',()=>{loadList();showRows()});
 $$('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;put(viewKey,view);showRows();persist()});
 $$('[data-number]').forEach(b=>b.onclick=()=>{channel=+b.dataset.number;showRows();persist()});

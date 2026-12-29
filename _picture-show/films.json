@@ -959,14 +959,6 @@
     "summary": "Kevin follows the wrong man at the airport and winds up in Manhattan with his father’s credit card. A Christmas visit to a toy store puts him back on the trail of two very familiar burglars.",
     "edition": "1997 VHS"
   },
-  "en0pep-13r9jap-1": {
-    "title": "Duel",
-    "year": "1971",
-    "art": 140,
-    "summary": "A freight train blocks David Mann’s path at a California railroad crossing. In this short scene from Steven Spielberg’s thriller, a tanker truck creeps up behind his red Plymouth and begins pushing it toward the train.",
-    "edition": "Railroad crossing clip",
-    "clip": true
-  },
   "1d7op90-1q8vg2s-1": {
     "title": "Fantastic Voyage",
     "year": "1966",
@@ -979,6 +971,27 @@
     "year": "1999",
     "art": 142,
     "summary": "The cast of a canceled space adventure makes a living signing autographs at conventions. Then a group of aliens who mistook the reruns for historical records asks the actors to command a real starship.",
+    "edition": ""
+  },
+  "t3792j-ifpq4z-1": {
+    "title": "Duel",
+    "year": "1971",
+    "art": 140,
+    "summary": "David Mann passes a slow tanker truck on a lonely California highway. The driver takes it personally. With his red Plymouth running hot, Mann has one last hill to climb.",
+    "edition": ""
+  },
+  "1cs1iex-1gdvm89-1": {
+    "title": "The Hitch-Hiker",
+    "year": "1953",
+    "art": 165,
+    "summary": "Two friends on a fishing trip give a stranger a lift. He pulls a gun and orders them south through Baja California, where even sleep offers little chance of escape.",
+    "edition": ""
+  },
+  "1kdxrf4-1qsuycg-1": {
+    "title": "The Last Man on Earth",
+    "year": "1964",
+    "art": 166,
+    "summary": "By daylight, Robert Morgan searches an empty city for the creatures that surround his house each night. Then he sees a woman walking in the sun.",
     "edition": ""
   }
 }

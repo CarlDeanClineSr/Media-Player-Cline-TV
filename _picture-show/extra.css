@@ -27,3 +27,16 @@ video{display:block;background:#000;width:100%;object-fit:contain;max-height:78d
 @media(max-width:420px){.lookup input{font-size:.97rem}#rows:not(.grid) .entry{gap:1px}.rowlink{gap:8px}.tvlinks{font-size:.9rem}.copy .action{padding:0 9px;font-size:.95rem;gap:5px}.copy .share{min-width:41px}.rowname{font-size:.97rem}.channel{font-size:.78rem}.copy .buttons{gap:7px}.cinemabar .textbtn{font-size:.85rem}}
 @media(max-width:355px){.switch button{width:33px}.tvlinks{font-size:.81rem}.copy .action{font-size:.89rem}.copy .meta{font-size:.85rem}.channel{font-size:.73rem}#guide h1{font-size:1.66rem}}
 
+
+#browse:not([hidden]){display:flex;align-items:center;gap:14px;margin-top:20px;color:#fff;font-size:.88rem;font-variant-numeric:tabular-nums}
+#browse button{border:1px solid #ffffff80;border-radius:50%;background:#081321da;color:white;width:44px;height:44px;cursor:pointer;font-size:24px;line-height:1}
+#browse button:hover,#browse button:focus-visible{background:#ffc35a;color:#081321}
+.hero.alternate:before{background-position:100% 36%;background-size:52% auto}
+.hero.alternate:after{background:linear-gradient(0deg,var(--bg),transparent 25%),linear-gradient(90deg,var(--bg) 47%,transparent 77%)}
+.hero.alternate h1{font-size:clamp(2rem,4.1vw,5rem);overflow-wrap:anywhere}
+@media(max-width:740px){
+.hero.alternate{padding-top:52vw;min-height:0}
+.hero.alternate .intro{max-width:100%}
+.hero.alternate:before{background-position:center 19%;background-size:cover;bottom:auto;height:70vw}
+.hero.alternate:after{background:linear-gradient(transparent 22vw,var(--bg) 70vw)}
+}
