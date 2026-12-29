@@ -61,9 +61,14 @@ dialog{background:#101610;color:#eee;border:1px solid #47845b;border-radius:12px
 #channel-readout{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;font-size:16px;font-weight:bold;color:#eee}
 #cabinet{min-width:0}
 #guide-more{width:100%;margin-top:10px}
-@media(max-width:1000px){#cabinet{padding:12px;border-width:8px;gap:12px}.glass-tube{border-width:8px}.right-panel{padding:12px 6px;border-width:6px}}
+/* Share the cabinet's top bezel, outside the full-screen player. */
+.site-nav{position:relative;z-index:1;display:flex;max-width:1368px;margin:0 auto -34px;padding-inline:40px}
+.site-nav a{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 14px;border:1px solid #555;border-radius:8px;background:linear-gradient(#292929,#151515);color:#fffaf1;font:bold 15px Arial,sans-serif;text-decoration:none}
+.site-nav a:hover,.site-nav a:focus-visible{border-color:#ffc35a;color:#ffc35a}
+.site-nav svg{width:18px;height:18px;color:#ffc35a}
+@media(max-width:1000px){.site-nav{margin-bottom:-14px;padding-inline:20px}#cabinet{padding:12px;border-width:8px;gap:12px}.glass-tube{border-width:8px}.right-panel{padding:12px 6px;border-width:6px}}
 @media(max-width:740px),(max-height:600px){
- body{padding:6px}.site-nav{font-size:12px;gap:6px;margin-bottom:6px}.site-nav a{font-size:12px;padding:8px;min-height:36px}
+ body{padding:6px}.site-nav{padding-inline:14px;margin-bottom:-8px}.site-nav a{font-size:14px;padding:0 12px}
  #cabinet{grid-template-columns:minmax(0,1fr) 142px;padding:8px;border-width:6px;gap:8px;border-radius:18px}
  .glass-tube{border-width:6px}
  .right-panel{grid-template-columns:80px 44px;gap:2px;padding:8px 2px;border-width:4px}
@@ -77,6 +82,7 @@ dialog{background:#101610;color:#eee;border:1px solid #47845b;border-radius:12px
  #cabinet:fullscreen .glass-tube{width:min(100%,112dvh)}
  dialog{padding:12px}.guide-filters label{flex-basis:100%}
 }
+@media(max-height:355px){.site-nav{margin-block:-2px -12px}.site-nav a{min-height:30px}}
 
 @media(max-height:600px) and (min-width:600px){
  .glass-tube{max-width:calc((100dvh - 110px)*4/3);justify-self:center}
@@ -84,8 +90,11 @@ dialog{background:#101610;color:#eee;border:1px solid #47845b;border-radius:12px
 }
 @media(prefers-reduced-motion:reduce){#static-overlay{animation:none}*{transition:none!important}}
 </style>
+<script src="catalog.js" defer></script>
+<script src="picture.js" defer></script>
 </head>
 <body>
+<nav class="site-nav"><a href="./" aria-label="Back to Picture Show"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Picture Show</a></nav>
 <main id="cabinet">
   <div class="glass-tube">
     <div id="internal-show" aria-live="polite"><div id="internal-show-title"></div><div id="internal-show-scroll"></div></div>
@@ -111,7 +120,7 @@ dialog{background:#101610;color:#eee;border:1px solid #47845b;border-radius:12px
   </div>
   <dialog id="guide" aria-labelledby="guide-heading">
     <div class="dialog-top"><h2 id="guide-heading">Program guide</h2><button onclick="document.getElementById('guide').close()">Close</button></div>
-    <div class="guide-filters"><label>Search programs<input id="guide-search" type="search" placeholder="Program title" oninput="renderGuide()"></label><label>Channel<select id="guide-channel" onchange="renderGuide()"><option value="all">All channels</option><option value="favorites">Favorite channels</option></select></label></div>
+    <div class="guide-filters"><label>Search programs<input id="guide-search" type="search" placeholder="Title, year or subject" oninput="renderGuide()"></label><label>Channel<select id="guide-channel" onchange="renderGuide()"><option value="all">All channels</option><option value="favorites">Favorite channels</option></select></label></div>
     <p id="guide-count" role="status"></p><div id="guide-results"></div><button id="guide-more" onclick="showMoreGuide()" hidden>Show more programs</button>
   </dialog>
   <dialog id="share-dialog" aria-labelledby="share-heading"><div class="dialog-top"><h2 id="share-heading">Share this program</h2><button onclick="document.getElementById('share-dialog').close()">Close</button></div><label for="share-url">Link to this program and playback time</label><input id="share-url" readonly onclick="this.select()"><button onclick="copyShareLink()">Copy link</button><p id="share-status" role="status" class="hint"></p></dialog>
@@ -509,18 +518,25 @@ function renderGuide(){
     const q=document.getElementById('guide-search').value,filter=document.getElementById('guide-channel').value;
     document.getElementById('guide-results').replaceChildren();guideMatches=[];guideShown=0;
     document.getElementById('guide-results').scrollTop=0;
-    const words=searchText(q).split(/\s+/);
-    categories.forEach((c,ci)=>{
-        if(filter==='favorites'&&!preferences.favorites.includes(c.name) || filter!=='all'&&filter!=='favorites'&&filter!==c.name)return;
-        c.content.forEach((item,vi)=>{
-            const title=searchText(item.n);
-            if (words.every(word=>title.includes(word))) guideMatches.push({ci,vi});
+    const selected=c=>filter==='all' || filter===c.name || (filter==='favorites' && preferences.favorites.includes(c.name));
+    if(q.trim() && typeof searchPrograms==='function'){
+        // Resolve each match against the live dial, including favorites and missing channels.
+        guideMatches=searchPrograms(q).map(item=>programLookup.get(item.id))
+            .filter(hit=>hit && selected(categories[hit.ci]));
+    }else{
+        // Keep the standalone cabinet's alphabetical guide if the search bundle is unavailable.
+        const words=searchText(q).split(/\s+/);
+        categories.forEach((c,ci)=>{
+            if(!selected(c))return;
+            c.content.forEach((item,vi)=>{
+                const title=searchText(item.n);
+                if (words.every(word=>title.includes(word))) guideMatches.push({ci,vi});
+            });
         });
-    });
-    // CH 1 is handpicked. Merge its titles back into alphabetical position here.
-    guideMatches.sort((a,b)=>titleOrder.compare(
-        categories[a.ci].content[a.vi].n, categories[b.ci].content[b.vi].n
-    ));
+        guideMatches.sort((a,b)=>titleOrder.compare(
+            categories[a.ci].content[a.vi].n, categories[b.ci].content[b.vi].n
+        ));
+    }
     showMoreGuide();
 }
 function showMoreGuide(){
@@ -534,7 +550,7 @@ function showMoreGuide(){
     }
     results.appendChild(fragment);
     document.getElementById('guide-more').hidden=guideShown>=guideMatches.length;
-    document.getElementById('guide-count').textContent=guideMatches.length?`${guideMatches.length} programs · Showing ${guideShown} · Choose a title to play`:'No matching programs.';
+    document.getElementById('guide-count').textContent=guideMatches.length?`${guideMatches.length} ${guideMatches.length===1?"program":"programs"} · Showing ${guideShown} · Choose a title to play`:'No matching programs.';
 }
 function shareSelection(){
     const hash=new URLSearchParams({ch:categories[currentCategoryIndex].name,program:programIds[currentCategoryIndex][currentVideoIndex],t:String(Math.floor(active()&&session.ready?validTime(session.media.currentTime):active()?session.resume:0))});

@@ -1,7 +1,11 @@
-'use strict';
 (()=>{
+'use strict';
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
 const {root,mode}=document.body.dataset,search=$('#search'),form=$('.lookup'),hints=$('#hints');
+// Classic TV shares the search engine but has its own controls.
+if(!mode||!search)return;
+search.setAttribute('aria-label','Search titles, years, genres and descriptions');
+search.title='Try a movie, year or subject like science fiction, westerns or space';
 const key='picture-show.saved.1',posKey='picture-show.position.2.',viewKey='picture-show.view.2';
 let memory={},list=new Set(),timer;
 function read(k,def){try{return JSON.parse(localStorage.getItem(k))??memory[k]??def}catch{return memory[k]??def}}
@@ -9,17 +13,9 @@ function put(k,v){memory[k]=v;try{localStorage.setItem(k,JSON.stringify(v));retu
 function say(s){const el=$('#toast');clearTimeout(timer);el.hidden=false;el.textContent=s;timer=setTimeout(()=>el.hidden=true,2300)}
 const name=o=>o.title+(o.year?' ('+o.year+')':'');
 const byId=new Map(programs.map(o=>[o.id,o]));
-const lower=s=>String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').toLowerCase().replace(/[^a-z0-9]/g,' ').trim().replace(/\s+/g,' ');
-const compact=s=>s.replace(/ /g,'');
-programs.forEach(o=>{o.match=lower(name(o)+' '+o.edition);o.text=o.match+' '+lower(o.summary)});
-function fits(o,q){
- if(!q)return true;
- const bits=q.split(' ');
- return compact(o.match).includes(compact(q))||bits.every(b=>o.text.includes(b));
-}
 let channel=0,view='rows';
 const isGuide=mode==='guide',isList=mode==='saved',rows=$('#rows');
-const entries=$$('.entry'),marks=$$('[data-save]');
+const entries=new Map($$('.entry').map(el=>[el.dataset.key,el])),marks=$$('[data-save]');
 function loadList(){
  const raw=read(key,[]);list=new Set(Array.isArray(raw)?raw:[]);
  marks.forEach(update);
@@ -39,12 +35,17 @@ for(const b of marks)b.addEventListener('click',()=>{
 });
 function showRows(){
  if(!rows)return;
- const q=lower(search.value);
- let count=0;
- for(const el of entries){
-  const o=byId.get(el.dataset.key);
-  el.hidden=!!((isList&&!list.has(o.id))||(channel&&o.channel!==channel)||!fits(o,q));
-  if(!el.hidden)count++;
+ const q=search.value.trim();
+ const matches=searchPrograms(q).filter(o=>(!isList||list.has(o.id))&&(!channel||o.channel===channel));
+ const count=matches.length;
+ const visible=new Set(matches.map(o=>o.id));
+ for(const [id,el] of entries)el.hidden=!visible.has(id);
+ // Move existing cards only if needed. Keyboard order follows the displayed results.
+ let next=rows.firstElementChild;
+ for(const item of matches){
+  const el=entries.get(item.id);
+  if(el!==next)rows.insertBefore(el,next);
+  else next=next.nextElementSibling;
  }
  rows.classList.toggle('grid',view==='grid');rows.hidden=!count;
  $$('#guide [data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
@@ -54,7 +55,7 @@ function showRows(){
  $('#empty').hidden=count>0;
  const emptyList=isList&&!list.size;
  $('#empty h2').textContent=emptyList?'Your list is empty':'No matching titles';
- $('#empty p').textContent=emptyList?'Use the bookmark next to any movie or episode to keep it here.':'Try a different year, a shorter phrase or all channels.';
+ $('#empty p').textContent=emptyList?'Use the bookmark next to any movie or episode to keep it here.':channel?'Choose All to search every channel, or try another word or year.':'Try a title, year or subject such as science fiction.';
 }
 function persist(){
  const u=new URL(location.href);u.search='';if(channel)u.searchParams.set('ch',channel);
@@ -76,10 +77,8 @@ $$('[data-number]').forEach(b=>b.onclick=()=>{channel=+b.dataset.number;showRows
 function hide(){hints.hidden=true}
 function matchHints(){
  if(rows){showRows();persist();return}
- const q=lower(search.value);if(!q){hide();return}
- const matches=programs.filter(o=>fits(o,q));
- const rank=o=>compact(o.match).startsWith(compact(q))?0:compact(o.match).includes(compact(q))?1:2;
- matches.sort((a,b)=>rank(a)-rank(b));
+ const q=search.value.trim();if(!q){hide();return}
+ const matches=searchPrograms(q);
  hints.replaceChildren();hints.hidden=false;
  for(const o of matches.slice(0,5)){
   const a=document.createElement('a'),img=document.createElement('img');
@@ -91,7 +90,7 @@ function matchHints(){
   a.textContent='See '+matches.length+(matches.length===1?' result':' results')+' in the guide';hints.append(a)
  }else{const p=document.createElement('p');p.textContent='No match. Try a different word or year.';hints.append(p)}
 }
-search.addEventListener('input',()=>{if(isGuide)channel=0;matchHints()});
+search.addEventListener('input',matchHints);
 search.addEventListener('focus',()=>{if(!rows)matchHints()});
 form.addEventListener('submit',e=>{if(rows){e.preventDefault();showRows();persist()}});
 document.addEventListener('pointerdown',e=>{if(!form.contains(e.target))hide()});

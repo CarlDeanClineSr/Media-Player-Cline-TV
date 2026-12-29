@@ -70,7 +70,7 @@ function card(o,a='',ch=false){return `<a class="card" href="${a}${o.page}">${ph
 const first=C.find(o=>o.art===1);
 const scene=C.filter(o=>o.channel===1&&[2,3,4,5,6,7,8,9,11,12,13,14].includes(o.art));
 const home=`<section id="home"><div class="hero"><div class="intro"><div class="meta"><a href="guide.html?ch=1">CHANNEL 01</a><span class="dot"></span>1977</div>
-<h1>Close Encounters<br>of the Third Kind</h1>
+<h1>Close Encounters <br>of the Third Kind</h1>
 <p>A power outage, lights in the sky and a mountain that an Indiana lineman can’t get out of his head.</p>
 <div class="buttons"><a class="action primary" href="${first.page}">View movie</a>${save(first)}</div></div></div>
 <div class="wrap"><div class="titlebar"><h2>More on Channel 1</h2><a class="textbtn" href="guide.html?ch=1">See all ${C.filter(o=>o.channel===1).length}</a></div>
@@ -128,7 +128,13 @@ function details(o){
 }
 for(const o of C)details(o);
 out('style.css',read('base.css')+read('extra.css'));
-out('picture.js',read('interact.js'));
+const topics=require('./topics.json');
+for (const item of C) {
+ if (!item.episode) assert(topics[item.id]?.trim(), 'Add search terms to topics.json for '+item.title+' ('+item.id+')');
+}
+// Bundle search with the existing client so cached catalog files still work.
+out('picture.js', read('search.js')+
+ '\nconst searchPrograms = typeof programs==="undefined" ? null : createProgramSearch(programs,'+json(topics)+');\n'+read('interact.js'));
 out('catalog.js','const programs='+json(order.map(({id,art,title,summary,year,edition,channel,page,episode})=>({id,art,title,summary,year,edition,channel,page,episode})))+';');
 out('reel.svg',brand.replace('<svg ',`<svg xmlns="http://www.w3.org/2000/svg" fill="#ffc35a" `));
 out('robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
