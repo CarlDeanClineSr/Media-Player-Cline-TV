@@ -8,14 +8,11 @@
 :root{--green:#00ff66}*{box-sizing:border-box}body{background:#0a0a0a;margin:0;overflow:hidden;height:100vh;width:100vw;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Courier New",Courier,monospace}
 #cabinet{width:min(96vw,1200px);height:min(92vh,900px);max-width:100%;max-height:100%;background:#0f0f0f;border:clamp(18px,4vw,28px) solid #0a0a0a;border-radius:28px;box-shadow:0 60px 100px #000,inset 0 0 140px #000;display:flex;flex-direction:column;padding:clamp(20px,5vw,50px) clamp(30px,6vw,80px);position:relative;overflow:hidden;align-items:center}
 .glass-tube{width:100%;height:auto;aspect-ratio:4/3;max-height:60vh;background:#000;border-radius:14px;overflow:hidden;border:clamp(14px,3vw,22px) solid #1c1c1c;box-shadow:inset 0 0 90px #000,0 0 50px #000;margin-bottom:clamp(12px,3vw,24px);display:flex;align-items:center;justify-content:center;position:relative}
-#audio-stage{position:absolute;inset:0;display:none;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(0,80,60,.24),transparent 34%),radial-gradient(circle at 50% 50%,#06120f 0%,#020706 58%,#000 100%);z-index:2}#audio-stage.active{display:block}#audio-scope{width:100%;height:100%;display:block}
-#radio-mode-label{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);color:rgba(0,255,102,.82);font-size:clamp(9px,2.2vw,13px);font-weight:bold;letter-spacing:.16em;text-shadow:0 0 8px rgba(0,255,102,.7);pointer-events:none;white-space:nowrap;z-index:6}
 #osd{position:absolute;top:clamp(20px,5vw,35px);left:clamp(20px,5vw,35px);color:var(--green);font-size:clamp(11px,2.6vw,17px);font-weight:bold;text-transform:uppercase;text-shadow:2px 2px 0 #000,0 0 8px var(--green);z-index:40;pointer-events:none;opacity:0;transition:opacity .5s ease-in-out;line-height:1.3;max-width:90%}
 #crt-overlay{position:absolute;inset:0;background:linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,.25) 50%),linear-gradient(90deg,rgba(255,0,0,.06),rgba(0,255,0,.02),rgba(0,0,255,.06));background-size:100% 4px,3px 100%;box-shadow:inset 0 0 80px rgba(0,0,0,.9),inset 0 0 20px rgba(255,255,255,.1);border-radius:10px;pointer-events:none;z-index:30}
 #static-overlay{position:absolute;inset:0;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyBAMAAADsEZWCAAAAGFBMVEUAAAAgICAoKCgwMDA4ODhAQEBISEhQUFBcXFxpaWlx+DpwAAABqElEQVQ4y+2UPQ7DMAyD3R/4/hfp27tP2r8I0qE2cICMoJ4lS2T+2C8/f172v17r12p9qVqfvNWv2vpUtf5Mtb5ZrS9R6wvV+kS1vlWtL1LrS9T6VLU+Wa0vVOsz1fpctT5TrS9R6zvV+la1vlytL1Prk9X6TrU+X61vVOub1fpKtT5XrW9U6yvV+kS1vlWtL1LrS9T6VLU+Wa0vVOsz1fpctT5TrS9R6zvV+la1vlytL1Prk9X6TrU+X61vVOub1fpKtf4B0gG9f19hP4kAAAAASUVORK5CYII=');background-repeat:repeat;opacity:0;z-index:20;pointer-events:none;animation:static-flicker .1s infinite}#static-overlay.active{opacity:1}
 @keyframes static-flicker{0%{background-position:0 0}20%{background-position:-50px 20px}40%{background-position:100px -40px}60%{background-position:-20px 80px}80%{background-position:60px 10px}100%{background-position:0 -50px}}
 video{width:100%;height:100%;object-fit:contain;background:#000;transition:opacity .1s;position:relative;z-index:3}#internal-show{display:none;position:absolute;inset:0;z-index:4;background:#050805;color:#00ff66;padding:clamp(22px,5vw,48px);overflow:hidden;text-align:center;font-family:"Courier New",Courier,monospace}#internal-show.active{display:block}#internal-show-title{font-size:clamp(13px,3vw,22px);font-weight:bold;letter-spacing:.08em;margin-bottom:22px;text-shadow:0 0 8px #00ff66}#internal-show-scroll{white-space:pre-line;font-size:clamp(12px,2.5vw,18px);line-height:1.65;max-width:900px;margin:auto;transform:translateY(100%);animation:internal-day-scroll 14s linear forwards}@keyframes internal-day-scroll{from{transform:translateY(100%)}to{transform:translateY(-115%)}}
-#audio-player{display:none;position:absolute;left:5%;bottom:18px;width:90%;height:54px;z-index:50;filter:invert(80%) sepia(10%) saturate(1000%) hue-rotate(90deg) brightness(90%) contrast(90%);border-radius:8px;box-shadow:0 0 15px rgba(0,0,0,.8)}
 .right-panel{width:100%;height:auto;background:linear-gradient(#4d4d4d,#2a2a2a);border:clamp(10px,2vw,14px) solid #111;border-radius:10px;padding:clamp(12px,3vw,20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(25px,6vw,40px);box-shadow:inset 0 0 40px #000}
 .dial-housing{position:relative;width:clamp(100px,40vw,140px);height:clamp(120px,36vw,160px);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .knob{width:clamp(60px,22vw,74px);height:clamp(60px,22vw,74px);background:#1f1f1f;border:clamp(8px,3vw,10px) solid #0f0f0f;border-radius:50%;cursor:pointer;box-shadow:0 8px 20px #000;position:relative;touch-action:manipulation;z-index:5}
@@ -78,7 +75,6 @@ dialog{background:#101610;color:#eee;border:1px solid #47845b;border-radius:12px
  .toolbar{gap:4px}.toolbar .mini-button{width:44px;height:44px}
  #osd{font-size:12px;top:6px;left:6px;max-width:94%}
  #cabinet:fullscreen .glass-tube{width:min(100%,112dvh)}
- #audio-player{left:0;width:100%;bottom:0;height:40px}#radio-mode-label{bottom:48px;font-size:9px}
  dialog{padding:12px}.guide-filters label{flex-basis:100%}
 }
 
@@ -92,10 +88,9 @@ dialog{background:#101610;color:#eee;border:1px solid #47845b;border-radius:12px
 <body>
 <main id="cabinet">
   <div class="glass-tube">
-    <div id="audio-stage"><canvas id="audio-scope" aria-hidden="true"></canvas><div id="radio-mode-label">AUDIO SCOPE</div></div><div id="internal-show" aria-live="polite"><div id="internal-show-title"></div><div id="internal-show-scroll"></div></div>
+    <div id="internal-show" aria-live="polite"><div id="internal-show-title"></div><div id="internal-show-scroll"></div></div>
     <div id="static-overlay"></div><div id="crt-overlay"></div><div id="osd">STANDBY</div>
     <video id="player" controls playsinline webkit-playsinline preload="metadata" aria-label="TV player"></video>
-    <audio id="audio-player" controls preload="metadata" aria-label="Radio player"></audio>
   </div>
   <div class="right-panel">
     <div class="knob-column">
@@ -131,22 +126,11 @@ const LIBRARY_SOURCES = Array.from({length:12}, (_,i) => ({
 }));
 const titleOrder = new Intl.Collator('en', {numeric:true, sensitivity:'base', ignorePunctuation:true});
 const programLookup = new Map();
-// Retain links for 13 alternate URL spellings and two previously replaced prints.
+// Earlier share IDs for retained films whose URL spelling or print changed.
 const previousProgramIds = new Map(Object.entries({
     "1mh6apq-108ugma-1": "1c4lnj6-1nmgf52-1",
     "12sd4n5-pn55yx-1": "151lhcw-fs6fvi-1",
     "1bvrgj2-17afm3q-1": "3udnsl-1epbar1-1",
-    "stfasj-1b1fr8j-1": "zpnjkt-1wthvxd-1",
-    "lfldfd-11jvjfd-1": "6oqf7l-1bbtvkp-1",
-    "u4pggd-5uvotl-1": "11i1urc-5mvvq6-1",
-    "12alkn7-185m3q3-1": "1m0n92p-tx1scd-1",
-    "4ht000-14i3h48-1": "o9aom3-1py6gg3-1",
-    "6zsq4i-1xc6jgs-1": "1yod7hk-12el05u-1",
-    "vdg771-q64vql-1": "1w8fliv-10dpl7b-1",
-    "1loa19h-gtsq5d-1": "1fnzb05-169l9v5-1",
-    "ypsnnm-mhzeo-1": "1r0b68c-17pz0hi-1",
-    "gu7t7x-ac7825-1": "r7rswi-131fvdc-1",
-    "1wu3r3s-16ezayu-1": "1j38m9h-zf0zfh-1",
     "d311gg-15g3128-1": "1uflcca-1m0ya18-1"
 }));
 
@@ -161,7 +145,10 @@ function parseProgramLibrary(markdown) {
         if (!entry) continue;
         const title = entry[1].trim();
         const url = entry[2].trim();
-        if (title && url) items.push({n:title,u:url});
+        // Only direct video files may enter the dial or Guide.
+        if (title && /\.(?:mp4|m4v|webm|ogv)$/i.test(url.split(/[?#]/,1)[0])) {
+            items.push({n:title,u:url});
+        }
     }
     return items;
 }
@@ -211,13 +198,13 @@ function findProgram(id) {
 }
 
 // ==========================================
-// SHOW SYSTEM ENGINE & AUDIO SYNTHESIS
+// VIDEO PLAYBACK & TUNING EFFECTS
 // ==========================================
 let currentCategoryIndex=0, currentVideoIndex=0, tunerDeg=0, categoryDeg=0;
-let audioCtx=null, audioScopeFrame=null, radioStars=[], osdTimeout;
-const player=document.getElementById('player'), audioPlayer=document.getElementById('audio-player');
-const volumeKnob=document.getElementById('volume-knob'), audioStage=document.getElementById('audio-stage'), audioScope=document.getElementById('audio-scope');
-const MAX_RETRIES=4, STORAGE_KEY='cline-tv-numbered-12-v1';
+let audioCtx=null, osdTimeout;
+const player=document.getElementById('player');
+const volumeKnob=document.getElementById('volume-knob');
+const MAX_RETRIES=4, STORAGE_KEY='cline-tv-movies-12-v1';
 let session=null, generation=0, transitionTimer=null, lastSave=0;
 const failedSelections=new Set();
 function readPreferences(key=STORAGE_KEY){
@@ -230,7 +217,7 @@ function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(preferenc
 // Import once, leaving the older editions' settings intact for rollback.
 function importEarlierSettings(){
     if (preferences.imported || categories.length !== LIBRARY_SOURCES.length) return;
-    for (const key of ['cline-tv-show-system-1','cline-tv-christmas-2026']) {
+    for (const key of ['cline-tv-show-system-1','cline-tv-christmas-2026','cline-tv-numbered-12-v1']) {
         const old=readPreferences(key);
         if (typeof old.volume==='number') preferences.volume=old.volume;
         if (typeof old.muted==='boolean') preferences.muted=old.muted;
@@ -243,11 +230,12 @@ function importEarlierSettings(){
             if (!target) continue;
             const {ci,vi}=target, name=categories[ci].name;
             preferences.channels[name]={id:programIds[ci][vi],time:validTime(saved.time)};
-            if (channel===old.lastChannel) preferences.lastChannel=name;
             if (Array.isArray(old.favorites) && old.favorites.includes(channel) &&
                 !preferences.favorites.includes(name)) preferences.favorites.push(name);
         }
     }
+    // First visit to this lineup starts on CH 1. Later visits resume normally.
+    preferences.lastChannel='1';
     preferences.imported=true;
     persist();
 }
@@ -268,13 +256,12 @@ function cancelSession(){
     clearTimeout(transitionTimer);transitionTimer=null;
     if(session){session.controller.abort();clearTimeout(session.retryTimer);clearTimeout(session.watchdog);clearTimeout(session.skipTimer);stopPictureCheck(session);}
     generation++;session=null;
-    player.pause();audioPlayer.pause();
-    player.removeAttribute('src');audioPlayer.removeAttribute('src');player.load();audioPlayer.load();
-    stopAudioScope();
+    player.pause();
+    player.removeAttribute('src');player.load();
 }
 // Short display labels only: original catalog titles and media URLs stay intact.
 function displayTitle(title, limit=52){
-    const clean=String(title).replace(/\.(mp4|mkv|avi|mp3|m4a)$/i,'')
+    const clean=String(title).replace(/\.(mp4|m4v|webm|ogv)$/i,'')
         .replace(/\[(?:\d{3,4}p|HD|SD|BluRay|WEB-DL|x264|x265)\]/gi,'')
         .replace(/_/g,' ').replace(/\s+/g,' ').trim();
     return clean.length>limit?clean.slice(0,limit-1).trimEnd()+'…':clean;
@@ -336,7 +323,7 @@ function confirmPicture(s){
     if(s.isPlaying)setStatus('',true);
 }
 function watchPictureFrame(s){
-    if(!active(s)||s.audioMode||s.pictureSeen||s.rejecting||s.frameRequest!=null)return;
+    if(!active(s)||s.pictureSeen||s.rejecting||s.frameRequest!=null)return;
     if(typeof s.media.requestVideoFrameCallback!=='function')return;
     try{
         s.frameApi=true;
@@ -353,7 +340,7 @@ function skipNoPicture(s){
     // A playing event must not cancel this decision or its separate skip timer.
     s.rejecting=true;s.ready=false;stopPictureCheck(s);
     clearTimeout(s.watchdog);clearTimeout(s.retryTimer);s.retryTimer=null;
-    s.media.pause();stopAudioScope();
+    s.media.pause();
     failedSelections.add(selectionKey(s.ci,s.vi));
     const total=categories.reduce((n,c)=>n+c.content.length,0);
     if(failedSelections.size>=total){
@@ -368,7 +355,7 @@ function skipNoPicture(s){
     },700);
 }
 function checkPicture(s){
-    if(!active(s)||s.audioMode||s.rejecting||s.pictureSeen)return;
+    if(!active(s)||s.rejecting||s.pictureSeen)return;
     clearTimeout(s.pictureTimer);s.pictureTimer=null;
     const media=s.media,dimensions=media.videoWidth>0&&media.videoHeight>0;
     let frameCountsAvailable=false;
@@ -395,7 +382,7 @@ function checkPicture(s){
 function loadAndPlay(time=0,retries=0){
     const item=currentItem();
     if(item.internal){
-        player.style.display='none';audioPlayer.style.display='none';stopAudioScope();
+        player.style.display='none';
         const overlay=document.getElementById('internal-show');
         document.getElementById('internal-show-title').textContent=item.n;
         const scroll=document.getElementById('internal-show-scroll');
@@ -403,17 +390,15 @@ function loadAndPlay(time=0,retries=0){
         scroll.style.animation='none';void scroll.offsetWidth;scroll.style.animation='';
         overlay.classList.add('active');
         const controller=new AbortController();
-        const s={generation,ci:currentCategoryIndex,vi:currentVideoIndex,media:{pause(){},paused:false,ended:false,currentTime:0,duration:Number(item.duration)||8},audioMode:false,controller,retryTimer:null,watchdog:null,skipTimer:null,pictureTimer:null,frameRequest:null,frameApi:false,pictureSeen:true,pictureElapsed:0,pictureClock:null,pictureTime:null,isPlaying:true,rejecting:false,retries,ready:true,resume:0};
+        const s={generation,ci:currentCategoryIndex,vi:currentVideoIndex,media:{pause(){},paused:false,ended:false,currentTime:0,duration:Number(item.duration)||8},controller,retryTimer:null,watchdog:null,skipTimer:null,pictureTimer:null,frameRequest:null,frameApi:false,pictureSeen:true,pictureElapsed:0,pictureClock:null,pictureTime:null,isPlaying:true,rejecting:false,retries,ready:true,resume:0};
         session=s;clearTimeout(transitionTimer);
         transitionTimer=setTimeout(()=>{if(active(s)){overlay.classList.remove('active');const [ci,vi]=nextSelection();choose(ci,vi,{time:0,automatic:true});}},Math.max(1,Number(item.duration)||8)*1000);
         return;
     }
     document.getElementById('internal-show').classList.remove('active');
-    const audioMode=isAudio(item.u);
-    const media=audioMode?audioPlayer:player;
-    player.style.display=audioMode?'none':'block';audioPlayer.style.display=audioMode?'block':'none';
-    if(audioMode)startAudioScope(item);else stopAudioScope();
-    const s={generation,ci:currentCategoryIndex,vi:currentVideoIndex,media,audioMode,
+    const media=player;
+    player.style.display='block';
+    const s={generation,ci:currentCategoryIndex,vi:currentVideoIndex,media,
         controller:new AbortController(),retryTimer:null,watchdog:null,skipTimer:null,
         pictureTimer:null,frameRequest:null,frameApi:false,pictureSeen:false,pictureElapsed:0,
         pictureClock:null,pictureTime:null,isPlaying:false,rejecting:false,retries,ready:false,resume:time};
@@ -432,9 +417,9 @@ function loadAndPlay(time=0,retries=0){
     listen('playing',()=>{
         s.isPlaying=true;
         clearTimeout(s.watchdog);clearTimeout(s.retryTimer);s.retryTimer=null;
-        if(audioMode||s.pictureSeen){s.retries=0;failedSelections.clear();}
+        if(s.pictureSeen){s.retries=0;failedSelections.clear();}
         document.getElementById('resume-play').hidden=true;document.getElementById('retry-play').hidden=true;
-        setStatus(audioMode||s.pictureSeen?'':'Checking video picture…',true);
+        setStatus(s.pictureSeen?'':'Checking video picture…',true);
         watchPictureFrame(s);checkPicture(s);savePosition();
     });
     const suspendPicture=()=>{s.isPlaying=false;s.pictureClock=null;s.pictureTime=null;clearTimeout(s.pictureTimer);s.pictureTimer=null;};
@@ -516,18 +501,26 @@ function openGuide(){
 }
 const GUIDE_BATCH=100;
 let guideMatches=[],guideShown=0;
+function searchText(text){
+    return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+        .replace(/[.’']/g,'').replace(/[-–—:!,]+/g,' ').trim();
+}
 function renderGuide(){
-    const q=document.getElementById('guide-search').value.trim().toLowerCase(),filter=document.getElementById('guide-channel').value;
+    const q=document.getElementById('guide-search').value,filter=document.getElementById('guide-channel').value;
     document.getElementById('guide-results').replaceChildren();guideMatches=[];guideShown=0;
     document.getElementById('guide-results').scrollTop=0;
-    const words=q.split(/\s+/);
+    const words=searchText(q).split(/\s+/);
     categories.forEach((c,ci)=>{
         if(filter==='favorites'&&!preferences.favorites.includes(c.name) || filter!=='all'&&filter!=='favorites'&&filter!==c.name)return;
         c.content.forEach((item,vi)=>{
-            const title=item.n.toLowerCase();
+            const title=searchText(item.n);
             if (words.every(word=>title.includes(word))) guideMatches.push({ci,vi});
         });
     });
+    // CH 1 is handpicked. Merge its titles back into alphabetical position here.
+    guideMatches.sort((a,b)=>titleOrder.compare(
+        categories[a.ci].content[a.vi].n, categories[b.ci].content[b.vi].n
+    ));
     showMoreGuide();
 }
 function showMoreGuide(){
@@ -578,13 +571,12 @@ async function toggleFS(){
         if(document.fullscreenElement){await document.exitFullscreen();releasePlayerOrientation();return;}
         if(player.webkitDisplayingFullscreen&&player.webkitExitFullscreen){player.webkitExitFullscreen();releasePlayerOrientation();return;}
         const phone=!!window.matchMedia?.('(pointer: coarse)').matches && !!window.matchMedia?.('(max-width: 900px), (max-height: 600px)').matches;
-        const videoMode=!isAudio(currentItem().u);
         // Use the same native video view as the in-video enlarge button on phones.
         // Call the Apple API directly during the tap, before awaiting anything.
-        if(phone&&videoMode&&player.webkitEnterFullscreen){player.webkitEnterFullscreen();void requestLandscape();return;}
-        const target=phone&&videoMode?player:document.getElementById('cabinet');
+        if(phone&&player.webkitEnterFullscreen){player.webkitEnterFullscreen();void requestLandscape();return;}
+        const target=phone?player:document.getElementById('cabinet');
         if(target.requestFullscreen){await target.requestFullscreen();if(phone)await requestLandscape();return;}
-        if(videoMode&&player.webkitEnterFullscreen){player.webkitEnterFullscreen();return;}
+        if(player.webkitEnterFullscreen){player.webkitEnterFullscreen();return;}
         setStatus('Full screen is unavailable in this browser.');
     }catch{setStatus('Full screen is unavailable. Use the player controls.');}
 }
@@ -635,22 +627,7 @@ function makeTicks(id, count) {
     }
 }
 
-const AUDIO_EXTENSIONS = ['.mp3','.m4a','.aac','.ogg','.oga','.wav','.flac','.opus'];
-function isAudio(url) {
-    const p = String(url).split(/[?#]/,1)[0].toLowerCase();
-    return AUDIO_EXTENSIONS.some(x => p.endsWith(x));
-}
-
-function seededRandom(seed){let v=seed>>>0;return()=>{v=(1664525*v+1013904223)>>>0;return v/4294967296}}
 function hashText(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
-function buildRadioStars(title){const rnd=seededRandom(hashText(title||'CLINE RADIO'));radioStars=[];for(let i=0;i<90;i++)radioStars.push({x:rnd(),y:rnd(),size:.45+rnd()*1.6,phase:rnd()*Math.PI*2,drift:.25+rnd()*.75})}
-function resizeAudioScope(){const r=audioScope.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.floor(r.width*d)),h=Math.max(1,Math.floor(r.height*d));if(audioScope.width!==w||audioScope.height!==h){audioScope.width=w;audioScope.height=h}return{width:w,height:h,dpr:d}}
-function drawAudioScope(){if(!audioStage.classList.contains('active')){audioScopeFrame=null;return}const c=audioScope.getContext('2d'),{width:w,height:h,dpr:d}=resizeAudioScope(),t=Number.isFinite(audioPlayer.currentTime)?audioPlayer.currentTime:0,m=(!audioPlayer.paused&&!audioPlayer.ended)?1:.08,now=performance.now()/1000;c.clearRect(0,0,w,h);for(const s of radioStars){const tw=.32+.68*Math.abs(Math.sin(now*s.drift+s.phase));c.beginPath();c.fillStyle=`rgba(170,255,220,${.15+tw*.55})`;c.arc(s.x*w,((s.y+now*s.drift*.0015)%1)*h,s.size*d,0,Math.PI*2);c.fill()}const cx=w/2,cy=h*.5,span=w*.37,bars=48,bw=Math.max(1.2*d,span/bars*.55);c.strokeStyle='rgba(0,255,120,.20)';c.lineWidth=Math.max(1,d);c.beginPath();c.moveTo(cx-span,cy);c.lineTo(cx+span,cy);c.stroke();for(let i=0;i<bars;i++){const q=i/(bars-1),voice=Math.abs(Math.sin(t*6.2+i*.73))*.46+Math.abs(Math.sin(t*2.3+i*.31))*.29+Math.abs(Math.sin(t*11.7+i*1.07))*.25,env=.4+.6*Math.abs(Math.sin(t*.91+i*.04)),edge=Math.pow(Math.sin(q*Math.PI),.42),amp=h*.22*edge*(.1+m*voice*env),x=(i+.5)*(span/bars),a=.3+.6*edge;c.fillStyle=`rgba(0,255,120,${a})`;c.fillRect(cx+x,cy-amp,bw,amp*2);c.fillRect(cx-x-bw,cy-amp,bw,amp*2)}const p=(.5+.5*Math.sin(t*3.4))*m;c.strokeStyle=`rgba(0,255,150,${.22+p*.42})`;c.lineWidth=Math.max(1.2*d,2);c.beginPath();c.arc(cx,cy,(24+p*34)*d,0,Math.PI*2);c.stroke();audioScopeFrame=requestAnimationFrame(drawAudioScope)}
-function startAudioScope(item){buildRadioStars(item.n);audioStage.classList.add('active');if(audioScopeFrame===null)audioScopeFrame=requestAnimationFrame(drawAudioScope)}
-function stopAudioScope(){audioStage.classList.remove('active');if(audioScopeFrame!==null){cancelAnimationFrame(audioScopeFrame);audioScopeFrame=null}}
-
-window.addEventListener('resize',()=>{if(audioStage.classList.contains('active'))resizeAudioScope()});
-
 
 window.addEventListener('pagehide',savePosition);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)savePosition();});
