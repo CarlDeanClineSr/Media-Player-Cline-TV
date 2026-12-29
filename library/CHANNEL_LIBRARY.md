@@ -1,5 +1,5 @@
 # Channel library
 
-Edit the twelve numbered Markdown files in [channels](channels/). The Program guide reads those files in dial order, from CH 1 to CH 12. See [SHOW_SYSTEM.md](../SHOW_SYSTEM.md) for the entry format and sorting rules.
+[channels](channels/) holds all twelve active lists. CH 1 is the handpicked selection. CH 2 through CH 12 continue in alphabetical order. The full Guide is sorted A–Z, including CH 1. See [SHOW_SYSTEM.md](../SHOW_SYSTEM.md) for maintenance instructions.
 
-The older files at this level, the Christmas directory, backup ledgers and review lists are retained for reference. The player does not load them.
+Everything else under this directory is historical reference material. The player loads none of those older lists.

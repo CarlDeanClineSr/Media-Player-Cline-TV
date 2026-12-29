@@ -1,17 +1,20 @@
 # Cline Classic TV
 
-The original cabinet and Program guide use twelve numbered channels. The only active program files are `library/channels/ch-01.md` through `library/channels/ch-12.md`. They cover one alphabetical list in dial order. The player chooses the video or radio controls from the file extension.
+The dial has 12 numbered channels. The player reads only the Markdown files in [library/channels](library/channels). No category labels, radio mode or external catalog service are required.
 
-## Updating the lineup
+- CH 1 opens with a handpicked alphabetical selection from different Archive.org records.
+- CH 2 through CH 12 carry the rest alphabetically. The Star Trek and Star Trek Continues episodes stay together on CH 9.
+- The Guide combines all twelve in one A–Z list and can filter by channel, favorite or title. Shared links follow the video across channels.
+- The first visit starts on CH 1 unless a valid shared link is present. Later visits resume as before. Each channel remembers one program.
 
-Use the file containing the titles nearest the new program. Follow the existing format of one bullet per program with the title, a spaced em dash and the direct media URL. Include the series name and episode number when available. The player sorts each file by title, ignoring case and punctuation and comparing numbers numerically. Keep the boundaries between files in alphabetical order. There is no fixed program limit per channel.
+## Selecting films
 
-Check for an existing URL before adding a title. Spaces and their percent-encoded equivalents can refer to the same file. Preserve distinct prints and the original episode numbering. Follow the exclusions in [the review notes](library/CONTENT_REVIEW_HOLD.md).
+The [film review page](https://www.imperialphysicsobservatory.org/review.html) is separate from the player. Run a search there to compare recent interest, total views and viewer reviews. Use **Check files** to see whether an item lists a public MP4 and a runtime. A collection can have many movies under one view count. Verify the actual film, availability, picture, sound and permissions before approving a new entry. Search results never publish automatically.
 
-The Guide searches all channels by default. Shared links and saved positions follow the program ID across channel changes. Each channel remembers one selection. When importing older selections, the last played program takes priority if several land on one channel.
+Keep recognizable feature films and Star Trek. Leave out other series, short clips, NOVA, radio and obscure black-and-white 1950s films. Use [the existing exclusions](library/CONTENT_REVIEW_HOLD.md). Treat the files in older libraries as historical references only.
 
-## December 2026 restore
+## Maintaining the dial
 
-The initial twelve files combine the reviewed December 3 lineup, all 63 selections from the December 18 Christmas player and the 39 supplied SDYAW episodes. They contain 5,320 entries after merging repeated links, including 13 pairs with equivalent URL spellings. The seasonal files take priority where the same file has two titles. The supplied episode list skips S03E04 and S03E14.
+Use one bullet per program with a title, a spaced em dash and a direct video URL. Put a selection in only one channel. When moving a pick onto CH 1, remove the previous entry to avoid duplicates. Sort by title within each channel, comparing numbers numerically and ignoring case and punctuation. The player accepts MP4, M4V, WebM and OGV.
 
-The earlier sources are preserved but inactive. The full seasonal player is on branch `backup/christmas-199-470c292`. The earlier general player is on `backup/pre-christmas-2026-c621071`. The domain binding is unchanged.
+The December 29 edit uses only previously listed files. The 5,320-entry edition remains on branch `backup/numbered-5320-0c5bcce`. The seasonal edition is on `backup/christmas-199-470c292`.
