@@ -11,7 +11,7 @@ let memory={},list=new Set(),timer;
 function read(k,def){try{return JSON.parse(localStorage.getItem(k))??memory[k]??def}catch{return memory[k]??def}}
 function put(k,v){memory[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
 function say(s){const el=$('#toast');clearTimeout(timer);el.hidden=false;el.textContent=s;timer=setTimeout(()=>el.hidden=true,2300)}
-const name=o=>o.title+(o.year?' ('+o.year+')':'');
+const name=o=>o.title+(o.year?' ('+o.year+')':'')+(o.clip?' · Clip':'');
 const byId=new Map(programs.map(o=>[o.id,o]));
 let channel=0,view='rows';
 const isGuide=mode==='guide',isList=mode==='saved',rows=$('#rows');
@@ -115,7 +115,7 @@ function setButton(){
  // Read an existing cabinet position for this movie until Picture Show saves its own.
  const old=read('cline-tv-movies-12-v1',{})?.channels?.[o.channel];
  const t=Number(read(timekey,old?.id===id?old.time:0));resume=Number.isFinite(t)&&t>=8?t:0;
- go.querySelector('span').textContent=resume?'Resume '+format(resume):'Play '+(o.episode?'episode':'movie');
+ go.querySelector('span').textContent=resume?'Resume '+format(resume):'Play '+(o.clip?'clip':o.episode?'episode':'movie');
  updateLinks(resume)
 }
 function updateLinks(t){$$('[data-classic]').forEach(a=>{a.href=a.href.replace(/&t=\d+$/,'&t='+Math.floor(t))})}

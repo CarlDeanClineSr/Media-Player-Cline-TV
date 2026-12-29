@@ -4,7 +4,7 @@ function createProgramSearch(catalog, topics) {
   'use strict';
   const clean = text => String(text).normalize('NFKD').replace(/[\u0300-\u036f’']/g,'')
     .toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim()
-    .replace(/\be t\b/g,'et').replace(/\bb c\b/g,'bc').replace(/\bu f o\b/g,'ufo')
+    .replace(/\br i n g\b/g,'ring').replace(/\be t\b/g,'et').replace(/\bb c\b/g,'bc').replace(/\bu f o\b/g,'ufo')
     .replace(/\bversus\b/g,'vs').replace(/\bcolourized\b/g,'colorized');
   const compact = text => text.replaceAll(' ','');
   const aliases = new Map(Object.entries({
@@ -18,17 +18,18 @@ function createProgramSearch(catalog, topics) {
     xmas:'christmas', spies:'spy', sports:'sport', wwone:'ww1', colourised:'colorized',
     colorised:'colorized', startrek:'star trek', startreck:'star trek', startrack:'star trek',
     starwars:'star wars', spiderman:'spider man', ironman:'iron man', kingkong:'king kong',
-    treck:'trek', gojira:'godzilla', wolfman:'wolf man', jurrasic:'jurassic',
+    kolchac:'kolchak', kolchack:'kolchak', kolshak:'kolchak', treck:'trek', gojira:'godzilla', wolfman:'wolf man', jurrasic:'jurassic',
     '3rd':'third', '1st':'first'
   }));
   const index = catalog.map(item => {
     const title = clean(item.title);
-    const short = item.episode ? title.replace(/^star trek (continues )?\d+x\d+ /,'') : title;
+    const short = item.name ? clean(item.name) : item.episode ? title.replace(/^star trek (continues )?\d+x\d+ /,'') : title;
     const words = title.split(' ');
-    const subjects = item.episode ? 'scifi space adventure' : topics[item.id] || '';
+    const subjects = topics[item.id] || (title.startsWith('star trek ') ? 'scifi space adventure' : '');
     const code=item.episode ? title.match(/\b(\d+)x(\d+)\b/) : null;
     return {item, title, short, words, joined:compact(title), brief:compact(short),
-      season:code && Number(code[1]), episode:code && Number(code[2]),
+      season:item.season!=null?Number(item.season):code && Number(code[1]),
+      episode:item.num!=null?Number(item.num):code && Number(code[2]),
       text:new Set(clean(item.summary+' '+item.edition).split(' ')),
       topics:new Set(subjects.split(' '))};
   });
@@ -71,22 +72,24 @@ function createProgramSearch(catalog, topics) {
     if (!cleaned) return catalog;
     const movies=/\b(movies?|films?)\b/.test(cleaned);
     const year=cleaned.match(/\b(?:19|20)\d\d\b/)?.[0];
-    const tv=/\b(tv|shows?|episodes|series)\b/.test(cleaned);
+    const tv=!movies && /\b(tv|shows?|episodes|series)\b/.test(cleaned);
     const code=cleaned.match(/\b(?:s(?:eason)? *)?(\d{1,2}) *(?:x|e(?:pisode)?) *(\d{1,2})\b/);
     const season=code || cleaned.match(/\b(?:s|season) *(\d{1,2})\b/);
     const raw=(season ? cleaned.replace(season[0],'') : cleaned).split(' ')
       .filter(w=>w && w!==year && !/^(movies?|films?|tv|shows?|episodes|series)$/.test(w)).join(' ');
-    const words=queryText(raw).split(' ').map(wordForm).join(' ').split(' ').filter(Boolean);
+    // The series title also names the first TV movie. Keep that film first.
+    const phraseInput=raw.replace(/^(?:kolcha[ck] )?(?:the )?night ?stalker\b/,'kolchak');
+    const words=queryText(phraseInput).split(' ').map(wordForm).join(' ').split(' ').filter(Boolean);
     const phrase=words.join(' '), joined=compact(phrase), literal=compact(raw);
     const topicOnly=words.length && words.every(w=>subjects.has(w));
     const results=[];
     for (const row of index) {
       const {item,title,short}=row;
-      if ((movies && item.episode) || (year && item.year!==year)) continue;
+      if ((movies && (item.episode||item.clip)) || (year && item.year!==year)) continue;
       if ((tv && !item.episode) || (season && row.season!==Number(season[1])) ||
           (code && row.episode!==Number(code[2]))) continue;
       let score;
-      if (!phrase || row.joined===full) score=0;
+      if (!phrase || row.joined===full || (year && row.joined+year===full)) score=0;
       else if (row.joined===literal || row.brief===literal || row.joined===joined || row.brief===joined) score=0;
       else if (topicOnly) {
         if (!words.every(w=>row.topics.has(w))) continue;

@@ -2,7 +2,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('n
 const entries=require('./source.cjs');
 process.chdir(path.resolve(__dirname,'..'));
 const read=p=>fs.readFileSync(p,'utf8');
-const files=['index.html','guide.html','my-list.html',...['movies','episodes'].flatMap(d=>fs.readdirSync(d).map(folder=>d+'/'+folder+'/index.html'))];
+const files=['index.html','guide.html','my-list.html',...['movies','episodes','clips'].flatMap(d=>fs.readdirSync(d).map(folder=>d+'/'+folder+'/index.html'))];
 const origin='https://'+read('CNAME').trim();
 assert(fs.existsSync('classic.html'));
 assert(read('robots.txt').includes(origin+'/sitemap.xml'));
@@ -39,13 +39,15 @@ for(const p of files){
  assert(fs.existsSync('.'+new URL(data.image).pathname));
  const og=html.match(/<meta property="og:image" content="([^"]+)"/)[1];
  assert.equal(data.image,og);
- if(!entry.episode){
-  assert.equal(data['@type'],'Movie');
+ assert.equal(data['@type'],entry.clip?'Clip':entry.episode?'TVEpisode':'Movie');
+ if(entry.clip) assert(html.includes('Play clip') && html.includes('Railroad crossing clip'));
+ if(entry.series==='Kolchak') assert(html.includes('guide.html?q=Kolchak') && html.includes('See all 22'));
+ if(!entry.episode||entry.series==='Kolchak'){
   assert.equal(data.description,entry.summary);
   assert(entry.summary.split(/\s+/).length>=22);
   assert(!poster.has(data.image));
   assert(!summaries.has(data.description));poster.add(data.image);summaries.add(data.description);
  }
 }
-assert.equal(ids.size,entries.length);assert.equal(poster.size,entries.filter(e=>!e.episode).length);
+assert.equal(ids.size,entries.length);assert.equal(poster.size,entries.filter(e=>!e.episode||e.series==='Kolchak').length);
 console.log(JSON.stringify({pages:files.length,posters:poster.size,uniqueDescriptions:summaries.size,programs:ids.size,links},null,2))

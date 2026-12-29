@@ -14,13 +14,16 @@ const art=o=>`art/${o.art}.webp`;
 const title=o=>o.title+(o.year?' ('+o.year+')':'');
 const url=p=>origin+'/'+p.replace(/index\.html$/,'');
 const classic=o=>`${live}#ch=${o.channel}&program=${o.id}&t=0`;
-const short=o=>o.episode?`${o.series} · ${o.season}x${o.num}`:`${o.year}${o.edition?' · '+o.edition:''}`;
-const order=[...C].sort((a,b)=>compare.compare(title(a),title(b)));
+const short=o=>o.series==='Kolchak'?`Kolchak · ${o.edition||o.season+'x'+o.num} · ${o.year}`:o.episode?`${o.series} · ${o.season}x${o.num}`:`${o.year}${o.edition?' · '+o.edition:''}`;
+const order=[...C].sort((a,b)=>compare.compare(a.sortTitle||title(a),b.sortTitle||title(b)));
 const pics=new Set(),pages=new Set();
+const guideFilms=order.filter(o=>!o.episode&&!o.clip);
+const clips=order.filter(o=>o.clip);
+const totalText=`${guideFilms.length} movies, ${C.length-guideFilms.length-clips.length} TV episodes and ${clips.length} ${clips.length===1?'clip':'clips'}`;
 for(const o of C){
- o.page=(o.episode?'episodes/':'movies/')+slug(o.title+(o.year?' '+o.year:''))+'/';
+ o.page=(o.clip?'clips/':o.episode?'episodes/':'movies/')+slug(o.title+(o.year?' '+o.year:''))+'/';
  assert(!pages.has(o.page));pages.add(o.page);
- if(!o.episode){assert(!pics.has(art(o)));pics.add(art(o))}
+ if(!o.episode||o.series==='Kolchak'){assert(!pics.has(art(o)));pics.add(art(o))}
  assert(/^https:\/\/(?:[a-z0-9.-]+\.)?archive\.org\//.test(o.stream));
 }
 assert.equal(pages.size,C.length);
@@ -61,7 +64,7 @@ ${schema?`<script type="application/ld+json">${json(schema)}</script>`:''}
 <nav aria-label="Guide views"><a class="navlink" href="${a}./"${active('home')}>Spotlight</a><a class="navlink" href="${a}guide.html"${active('guide')}>Guide A–Z</a><a class="navlink" href="${a}my-list.html"${active('saved')}>${icon('bookmark')}My list</a></nav>
 <form role="search" class="lookup" action="${a}${current==='saved'?'my-list':'guide'}.html"><button type="submit" aria-label="Search">${icon('search')}</button><input type="search" autocomplete="off" name="q" aria-label="Search titles, years and descriptions" placeholder="Search" id="search"><div id="hints" hidden></div></form></header>
 <main id="main">${body}</main>
-<footer><span>Picture Show &nbsp;·&nbsp; ${pics.size} movies and ${C.length-pics.size} Star Trek episodes</span><a href="${live}" rel="noopener noreferrer" target="_blank">Open classic TV</a></footer>
+<footer><span>Picture Show &nbsp;·&nbsp; ${totalText}</span><a href="${live}" rel="noopener noreferrer" target="_blank">Open classic TV</a></footer>
 <div id="toast" role="status" hidden></div></body></html>`);
 }
 function save(o,mini=false){return `<button class="${mini?'mark':'action'}" type="button" data-save="${o.id}" aria-pressed="false" aria-label="Save ${safe(title(o))}">${icon('bookmark')}${mini?'':'<span>My list</span>'}</button>`}
@@ -76,8 +79,7 @@ const home=`<section id="home"><div class="hero"><div class="intro"><div class="
 <div class="wrap"><div class="titlebar"><h2>More on Channel 1</h2><a class="textbtn" href="guide.html?ch=1">See all ${C.filter(o=>o.channel===1).length}</a></div>
 <div class="grid">${scene.map(o=>card(o)).join('')}</div>
 <a class="bottom" href="guide.html">Browse all 12 channels</a></div></section>`;
-layout('index.html','Picture Show | Classic Movies, Science Fiction & Star Trek','Browse 12 channels of movies and Star Trek episodes. Find a film by title, year or story, read the synopsis and save picks in your own watchlist.',home,'art/wyoming.webp');
-const guideFilms=order.filter(o=>!o.episode);
+layout('index.html','Picture Show | Classic Movies, Science Fiction & Star Trek','Browse 12 channels of movies, Star Trek and Kolchak: The Night Stalker. Find a film by title, year or story, read the synopsis and save picks in your own watchlist.',home,'art/wyoming.webp');
 const guideStructured={'@context':'https://schema.org','@type':'ItemList',name:'Picture Show movie guide',numberOfItems:guideFilms.length,itemListElement:guideFilms.map((o,k)=>({'@type':'ListItem',position:k+1,url:url(o.page)}))};
 function listing(o){return `<article class="entry" data-key="${o.id}"><a class="rowlink" href="${o.page}">${photo(o)}<span class="rowname"><strong>${safe(o.name||o.title)}</strong><span class="sub">${safe(short(o))}</span></span><span class="channel">CH ${pad(o.channel)}</span></a>${save(o,true)}</article>`}
 function directory(list){
@@ -89,7 +91,7 @@ function directory(list){
  <div id="rows" class="entries" ${list?'hidden':''}>${order.map(o=>listing(o)).join('\n')}</div>
  <div id="empty" hidden><h2>No matches</h2><p>Try another search.</p><a class="action" href="guide.html">Browse the guide</a></div>
  <noscript>${list?'Enable JavaScript to use your watchlist.':'The full alphabetical guide is available below. Enable JavaScript for filters and search.'}</noscript></section>`;
- layout(list?'my-list.html':'guide.html',title+' | Picture Show',list?'See the movies and episodes saved in this browser.':`An alphabetical list of ${pics.size} movies and ${C.length-pics.size} Star Trek episodes on 12 numbered channels. Search names, years or details from the story.`,main,'art/wyoming.webp','website',list?null:guideStructured)
+ layout(list?'my-list.html':'guide.html',title+' | Picture Show',list?'See the movies and episodes saved in this browser.':`An alphabetical list of ${totalText} on 12 numbered channels. Search names, years or details from the story.`,main,'art/wyoming.webp','website',list?null:guideStructured)
 }
 directory(false);directory(true);
 const special={15:'The guide uses the 1972 premiere year. The Archive record lists 1974.',37:'The source file omits the year. This listing assumes the 2019 film.',53:'The guide uses the 1972 release year. The Archive record lists 1976.',56:'The source file omits the year. This listing assumes the 2014 tornado film.',111:'Listed here under 1968, the year of the early screenings. The general release was in 1969.',122:'This recording also includes part of another film after the feature.'};
@@ -98,14 +100,17 @@ function details(o){
  const a='../../',img=art(o);
  const ch=C.filter(x=>x.channel===o.channel);
  const index=ch.indexOf(o);
- const other=ch.filter(x=>x.episode===o.episode);
+ const collection=o.series==='Kolchak';
+ const other=ch.filter(x=>collection ? x.series===o.series : x.episode===o.episode && !x.clip);
+ const shelf=collection?other:ch;
+ const shelfLink=collection?'guide.html?q=Kolchak':'guide.html?ch='+o.channel;
  const ix=other.indexOf(o);
- const related=[...other.slice(ix+1),...other.slice(0,ix)].slice(0,6);
+ const related=(ix<0?other:[...other.slice(ix+1),...other.slice(0,ix)]).slice(0,6);
  const neighbor=(k,label)=>{let n=ch[(index+k+ch.length)%ch.length];return `<a href="${a}${n.page}"><small>${label}</small><span>${safe(n.name||n.title)}</span></a>`};
  const display=o.name||o.title;
  const annotation=mature.has(o.art)?'Content note · This film may include nudity or mature material.':special[o.art];
- const info=o.episode?`${o.series} · ${o.season}x${o.num}`:short(o);
- const description=o.episode?`${o.series}, season ${Number(o.season)}, episode ${Number(o.num)}. Find ${o.name} on Channel 9 or browse the full episode guide.`:o.summary;
+ const info=short(o);
+ const description=o.episode&&!collection?`${o.series}, season ${Number(o.season)}, episode ${Number(o.num)}. Find ${o.name} on Channel ${o.channel} or browse the full episode guide.`:o.summary;
  const body=`<section class="cinema" id="cinema" hidden>
  <div class="cinemabar"><strong>${safe(display)}</strong><button id="return" class="textbtn">Back to details</button></div>
  <video controls playsinline preload="none" data-stream="${safe(o.stream)}" aria-label="${safe(title(o))}" id="movie"></video>
@@ -115,28 +120,28 @@ function details(o){
  <div class="wrap"><div class="crumb"><a href="${a}guide.html" id="backguide">Guide A–Z</a><span aria-hidden="true">/</span><a href="${a}guide.html?ch=${o.channel}">Channel ${o.channel}</a></div>
  <div class="featurebox"><img class="featurepic" src="${a}${img}" width="310" height="395" alt="${safe('Illustration for '+title(o))}">
  <div class="copy"><div class="meta"><a href="${a}guide.html?ch=${o.channel}">CH ${pad(o.channel)}</a><span class="dot"></span><span>${safe(info)}</span></div><h1>${safe(display)}</h1>
- ${o.episode?'':`<p>${safe(description)}</p>`}${annotation?`<div class="annotation">${safe(annotation)}</div>`:''}
- <div class="buttons"><button class="action primary" id="start">${icon('watch')}<span>Play ${o.episode?'episode':'movie'}</span></button>${save(o)}<button class="action share" id="share" aria-label="Copy page link" title="Copy page link">${icon('share')}</button></div>
+ ${o.episode&&!collection?'':`<p>${safe(description)}</p>`}${annotation?`<div class="annotation">${safe(annotation)}</div>`:''}
+ <div class="buttons"><button class="action primary" id="start">${icon('watch')}<span>Play ${o.clip?'clip':o.episode?'episode':'movie'}</span></button>${save(o)}<button class="action share" id="share" aria-label="Copy page link" title="Copy page link">${icon('share')}</button></div>
  <div id="manual" hidden><label>Page address <input readonly /></label></div>
  <div class="tvlinks"><a data-classic href="${safe(classic(o))}" target="_blank" rel="noopener noreferrer">${icon('tv')}Classic TV</a><span>·</span><a rel="noopener noreferrer" target="_blank" href="${safe(o.source)}">Internet Archive source</a></div>
  <noscript>Use Classic TV to watch. The in-page player requires JavaScript.</noscript>
  </div></div></div></section>
  <div class="wrap"><nav class="neighbors" aria-label="Programs on Channel ${o.channel}">${neighbor(-1,'Previous on CH '+pad(o.channel))}${neighbor(1,'Next on CH '+pad(o.channel))}</nav>
- <div class="titlebar"><h2>More on Channel ${o.channel}</h2><a class="textbtn" href="${a}guide.html?ch=${o.channel}">See all ${ch.length}</a></div><div class="grid">${related.map(n=>card(n,a)).join('')}</div></div>`;
- const data={'@context':'https://schema.org','@type':o.episode?'TVEpisode':'Movie',name:display,description,image:origin+'/'+img,url:url(o.page),...(o.episode?{episodeNumber:+o.num,partOfSeries:{'@type':'TVSeries',name:o.series}}:{datePublished:o.year})};
- layout(o.page+'index.html',title(o)+' | Picture Show',description,body,img,o.episode?'video.episode':'video.movie',data);
+ <div class="titlebar"><h2>${collection?"More Kolchak":"More on Channel "+o.channel}</h2><a class="textbtn" href="${a}${shelfLink}">See all ${shelf.length}</a></div><div class="grid">${related.map(n=>card(n,a)).join('')}</div></div>`;
+ const data={'@context':'https://schema.org','@type':o.clip?'Clip':o.episode?'TVEpisode':'Movie',name:display,description,image:origin+'/'+img,url:url(o.page),...(o.episode?{episodeNumber:+o.num,partOfSeries:{'@type':'TVSeries',name:collection?'Kolchak: The Night Stalker':o.series},...(o.year?{datePublished:o.year}:{})}:o.clip?{isPartOf:{'@type':'Movie',name:display,datePublished:o.year}}:{datePublished:o.year})};
+ layout(o.page+'index.html',title(o)+' | Picture Show',description,body,img,o.clip?'video.other':o.episode?'video.episode':'video.movie',data);
 }
 for(const o of C)details(o);
 out('style.css',read('base.css')+read('extra.css'));
 const topics=require('./topics.json');
 for (const item of C) {
- if (!item.episode) assert(topics[item.id]?.trim(), 'Add search terms to topics.json for '+item.title+' ('+item.id+')');
+ if (!item.episode||item.series==='Kolchak') assert(topics[item.id]?.trim(), 'Add search terms to topics.json for '+item.title+' ('+item.id+')');
 }
 // Bundle search with the existing client so cached catalog files still work.
 out('picture.js', read('search.js')+
  '\nconst searchPrograms = typeof programs==="undefined" ? null : createProgramSearch(programs,'+json(topics)+');\n'+read('interact.js'));
-out('catalog.js','const programs='+json(order.map(({id,art,title,summary,year,edition,channel,page,episode})=>({id,art,title,summary,year,edition,channel,page,episode})))+';');
+out('catalog.js','const programs='+json(order.map(({id,art,title,summary,year,edition,channel,page,episode,clip,series,season,num,name})=>({id,art,title,summary,year,edition,channel,page,episode,clip,...(series==='Kolchak'?{series,season,num,name}:{})})))+';');
 out('reel.svg',brand.replace('<svg ',`<svg xmlns="http://www.w3.org/2000/svg" fill="#ffc35a" `));
 out('robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 out('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['index.html','guide.html',...pages].map(p=>`<url><loc>${safe(url(p))}</loc></url>`).join('\n')+'\n</urlset>');
-console.log('Built',pages.size,'pages and 3 directory pages. Unique movie pictures:',pics.size);
+console.log('Built',pages.size,'programs and 3 directory pages. Unique individual pictures:',pics.size);

@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const films = require('./films.json');
+const kolchak = require('./kolchak.json');
 const root = path.resolve(__dirname, '..');
 const channelDir = path.join(root, 'library', 'channels');
 
@@ -37,7 +38,16 @@ for (let channel=1; channel<=12; channel++) {
     used.add(id);
     urls.add(decodeURI(stream));
     const episode = label.match(/^(Star Trek(?: Continues)?) — (\d)x(\d+) (.+)$/);
-    if (episode) {
+    if (kolchak[id]) {
+      const details=kolchak[id];
+      const {season,num,name,year}=details;
+      const tvMovie=season==='0';
+      const code=tvMovie?'Movie '+Number(num)+' — ':'S'+season.padStart(2,'0')+'E'+num+' ';
+      const title='Kolchak — '+code+name;
+      assert.equal(label,title+' ('+year+')');
+      rows.push({...details,id,channel,source,stream,series:'Kolchak',episode:!tvMovie,
+        title,edition:tvMovie?'TV movie '+Number(num):''});
+    } else if (episode) {
       const [,series,season,num,name] = episode;
       const art = series==='Star Trek' ? 136 : 137;
       const summary = series+' • Season '+season+', episode '+Number(num)+' • '+name;
