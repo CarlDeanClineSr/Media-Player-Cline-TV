@@ -80,7 +80,7 @@ const home=`<section id="home"><div class="hero"><div class="intro"><div class="
 <div class="wrap"><div class="titlebar"><h2>Channel 1 highlights</h2><a class="textbtn" href="guide.html?ch=1">See all ${C.filter(o=>o.channel===1).length}</a></div>
 <div class="grid">${scene.map(o=>card(o)).join('')}</div>
 <a class="bottom" href="guide.html">Browse all 12 channels</a></div></section>`;
-layout('index.html','Picture Show | Classic Movies, Science Fiction & Star Trek','Browse 12 channels of movies, Star Trek and Kolchak: The Night Stalker. Find a film by title, year or story, read the synopsis and save picks in your own watchlist.',home,'art/wyoming.webp');
+layout('index.html','Picture Show | Free Old Movies & Classic TV Shows','Watch old movies and classic TV shows for free. Explore 12 channels of science fiction, westerns and more. Search by title, year or story and save your favorites.',home,'art/wyoming.webp');
 const guideStructured={'@context':'https://schema.org','@type':'ItemList',name:'Picture Show movie guide',numberOfItems:guideFilms.length,itemListElement:guideFilms.map((o,k)=>({'@type':'ListItem',position:k+1,url:url(o.page)}))};
 function listing(o){return `<article class="entry" data-key="${o.id}"><a class="rowlink" href="${o.page}">${photo(o)}<span class="rowname"><strong>${safe(o.name||o.title)}</strong><span class="sub">${safe(short(o))}</span></span><span class="channel">CH ${pad(o.channel)}</span></a>${save(o,true)}</article>`}
 function directory(list){
