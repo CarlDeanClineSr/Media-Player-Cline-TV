@@ -99,7 +99,7 @@ const smoke=async()=>{
      assert(/(^|\.)archive\.org$/.test(url.hostname)&&url.protocol==='https:');
      assert(/\.(?:mp4|m4v|webm|ogv|mov)$/i.test(url.pathname),'Invalid video URL '+item.u);
      assert(!/^(?:Nova\b|Gunsmoke\b|Dragnet\b|Scooby.Doo\b|Hitchcock\b|The Whistler\b|Johnny Dollar\b|Captain Nice\b)/i.test(item.n),'Unexpected show '+item.n);
-     if(!/^star trek/i.test(item.n))assert(!/\bS\d{1,2}E\d{1,3}\b|\b\d{1,2}x\d{1,2}\b/i.test(item.n),'Unexpected episode '+item.n);
+     if(!/^(star trek|kolchak — S01E)/i.test(item.n))assert(!/\bS\d{1,2}E\d{1,3}\b|\b\d{1,2}x\d{1,2}\b/i.test(item.n),'Unexpected episode '+item.n);
    }
  }
  sorted(categories.slice(1).flatMap(c=>c.content));
@@ -119,6 +119,16 @@ const smoke=async()=>{
  assert(visible().every((e,i)=>e.title===all[i].n));
  for(const c of categories)assert.equal(query('',c.name).length,c.content.length);
  assert.equal(query('NOVA').filter(i=>/^NOVA\b/i.test(i.n)).length,0);
+ const block=query('kolchak');
+ assert.equal(block.length,22);
+ assert.equal(query('kolchak','6').length,22);
+ assert(block[0].n.includes('The Night Stalker') && block[1].n.includes('The Night Strangler'));
+ const six=categories[5].content;
+ const at=six.indexOf(block[0]);
+ for(let j=0;j<block.length;j++){
+   assert.equal(six[at+j],block[j]);
+   if(j>=2)assert(block[j].n.includes('S01E'+String(j-1).padStart(2,'0')));
+ }
  const trek=query('star trek');
  const continues=query('star trek continues');
  assert(continues.length>0&&trek.length>continues.length);

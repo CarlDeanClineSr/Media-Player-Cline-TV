@@ -17,7 +17,7 @@ for (const item of catalog) {
   const query = item.title + ' ' + item.year;
   assert.equal(find(query)[0]?.id,item.id,query);
   if (item.episode) {
-    const name=item.title.split(/\d+x\d+ /)[1];
+    const name=item.name||item.title.split(/\d+x\d+ /)[1];
     assert.equal(find(name)[0]?.id,item.id,name);
   }
 }
@@ -36,9 +36,9 @@ for (const [a,b] of [
   assert(ids(b).length,b);
   assert.deepEqual(ids(a),ids(b),a);
 }
-for (const q of ['science fiction movies','space films','monsters','western','war movies']) {
+for (const q of ['science fiction movies','space films','monster movies','western','war movies']) {
   assert(find(q).length>0,q);
-  assert(find(q).every(p=>!p.episode),q);
+  assert(find(q).every(p=>!p.episode&&!p.clip),q);
 }
 assert(titles('space movies').includes('Robinson Crusoe on Mars'));
 assert(titles('monsters').includes('King Kong'));
@@ -46,8 +46,25 @@ assert(titles('war movies').includes('All Quiet on the Western Front'));
 assert(titles('western').includes('Rio Lobo'));
 assert(!titles('western').includes('All Quiet on the Western Front'));
 assert(!titles('war movies').some(name=>name.startsWith('Star Wars')));
-assert.equal(find('Star Trek').length,catalog.filter(item=>item.episode).length);
+assert.equal(find('Star Trek').length,catalog.filter(item=>item.title.startsWith('Star Trek')).length);
 assert(find('Star Trek 1x1').every(item=>item.title.includes('1x01')));
+const kolchak=catalog.filter(item=>item.series==='Kolchak');
+assert.equal(kolchak.length,22);
+assert(kolchak.every(item=>item.channel===6));
+for (const q of ['Kolchac','Kolchak','Night Stalker','Kolchak: The Night Stalker']) {
+  assert.deepEqual(ids(q),Array.from(kolchak,item=>item.id),q);
+}
+assert.equal(find('Kolchak movies').length,2);
+assert.equal(find('Kolchak episodes').length,20);
+assert.equal(find('Kolchak 1x12')[0].name,'Mr. R.I.N.G.');
+assert.equal(find('mr ring')[0].name,'Mr. R.I.N.G.');
+assert.equal(find('kolchak s00e02')[0].name,'The Night Strangler');
+assert.equal(find('Duel')[0].clip,true);
+assert(!find('movies').some(item=>item.clip));
+assert.equal(find('Home Alone')[0].year,'1990');
+assert.equal(find('Home Alone 2')[0].year,'1992');
+assert.equal(find('Galaxy Quest').length,1);
+assert.equal(find('Fantastic Voyage')[0].year,'1966');
 assert.equal(first('star wars iv'),'Star Wars Episode 4 — A New Hope');
 assert.equal(find('qzxzqzx').length,0);
 assert.deepEqual(ids(''),Array.from(catalog,x=>x.id));
